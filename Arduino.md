@@ -885,11 +885,12 @@ void loop() {
 
 **Captura — Código en Arduino IDE**
 
-<!-- Añadir captura -->
+<img width="548" height="502" alt="image" src="https://github.com/user-attachments/assets/0c7f7652-f626-4592-bfc8-fc01eb94c900" />
+
 
 **Archivo Sketch**
 
-<!-- Añadir archivo o enlace Sketch_02.1_ButtonAndLed.ino -->
+
 
 ---
 
@@ -950,7 +951,7 @@ void loop() {
 }
 ```
 
-La función Serial.begin(115200) inicia la comunicación entre el ESP32 y el ordenador.
+La función Serial.begin(115209) inicia la comunicación entre el ESP32 y el ordenador.
 
 La función Serial.println() permite mostrar información sobre el estado del pulsador.
 
