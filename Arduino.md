@@ -749,7 +749,7 @@ Para realizar esta práctica he utilizado los siguientes materiales:
 
 **Fotografía — Materiales utilizados**
 
-<!-- Añadir fotografía -->
+<img width="1188" height="1598" alt="Materiales utilizados" src="https://github.com/user-attachments/assets/aba07e6a-6b6d-4c5c-9820-0a930015c7b5" />
 
 ---
 
@@ -767,7 +767,7 @@ Cuando no está presionado, recibe una señal HIGH gracias a la resistencia pull
 
 **Imagen — Estructura del pulsador**
 
-<!-- Añadir imagen del pulsador -->
+<img width="1204" height="1599" alt="apagada" src="https://github.com/user-attachments/assets/d62e1454-5df0-4040-a592-742c83a11e1d" />
 
 ---
 
@@ -791,7 +791,7 @@ El circuito utiliza tres resistencias:
 
 **Diseño del circuito en la protoboard**
 
-<!-- Añadir imagen del diseño del enunciado -->
+<img width="1204" height="1599" alt="apagada" src="https://github.com/user-attachments/assets/d781f352-22c0-4a5f-aa57-0626587b3745" />
 
 ---
 
@@ -867,7 +867,7 @@ Después de revisar las conexiones y corregir el montaje, he conseguido que el c
 
 **Fotografía principal — Circuito completo**
 
-<!-- Añadir mi última fotografía del montaje completo -->
+
 
 En esta fotografía se puede observar el montaje final con el LED rojo, el pulsador, las tres resistencias y los cuatro cables jumper conectados a la placa ESP32-WROVER.
 
@@ -1137,13 +1137,15 @@ Para cargar el programa sigo estos pasos:
 6. Pulso Upload para cargar el programa en el ESP32.
 7. Compruebo el funcionamiento de la lámpara.
 
-**Captura — Configuración y código Mini Table Lamp**
+**Configuración y código Mini Table Lamp**
 
-<!-- Añadir captura -->
+<img width="290" height="338" alt="image" src="https://github.com/user-attachments/assets/f667f03d-89fe-4e47-8e5a-19358c980960" />
+
 
 **Captura — Compilación y carga del programa**
 
-<!-- Añadir captura -->
+<img width="581" height="494" alt="image" src="https://github.com/user-attachments/assets/01521283-fc3c-4b89-8794-60d6db5c5fa0" />
+
 
 **Archivo Sketch — Mini Table Lamp**
 
