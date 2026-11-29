@@ -713,6 +713,8 @@ El objetivo de esta práctica es aprender a controlar el estado de un LED median
 
 Cuando presiono el pulsador, el LED se enciende y, cuando lo suelto, se apaga.
 
+---
+
 #### 2.1.2. Entrada, salida y control
 
 Un dispositivo de control automático está formado por tres partes fundamentales:
@@ -729,11 +731,11 @@ En esta práctica, el ESP32 comprueba continuamente el estado del pulsador y dec
 
 #### 2.1.3. Lista de componentes
 
-Para realizar esta práctica he utilizado los siguientes componentes:
+Para realizar esta práctica he utilizado los siguientes materiales:
 
 | Componente | Cantidad |
 |---|---|
-| ESP32-WROVER | 1 |
+| Freenove ESP32-WROVER | 1 |
 | GPIO Extension Board | 1 |
 | Protoboard | 1 |
 | LED rojo | 1 |
@@ -757,11 +759,11 @@ El pulsador es un componente electrónico que permite abrir y cerrar un circuito
 
 Tiene cuatro pines agrupados en dos pares de contactos que están conectados internamente.
 
-Cuando presiono el pulsador, los dos grupos de contactos se conectan y se cierra el circuito.
+Cuando presiono el pulsador, los dos grupos de contactos se conectan y se cierra el circuito. Cuando lo suelto, el circuito vuelve a abrirse.
 
-Cuando lo suelto, el circuito vuelve a abrirse.
+En mi montaje, cuando el pulsador está presionado, GPIO13 recibe una señal LOW.
 
-En mi montaje, cuando el pulsador está presionado, GPIO13 recibe una señal LOW. Cuando no está presionado, recibe una señal HIGH gracias a la resistencia pull-up.
+Cuando no está presionado, recibe una señal HIGH gracias a la resistencia pull-up.
 
 **Imagen — Estructura del pulsador**
 
@@ -775,7 +777,7 @@ Para realizar esta actividad he seguido el esquema proporcionado por la profesor
 
 En el manual se utiliza una placa ESP32-S3, pero en mi caso he utilizado una placa Freenove ESP32-WROVER.
 
-Por este motivo, he identificado los pines correspondientes de mi placa de expansión para realizar correctamente las conexiones.
+Por este motivo, he identificado los pines correspondientes de mi GPIO Extension Board.
 
 El circuito utiliza tres resistencias:
 
@@ -785,11 +787,11 @@ El circuito utiliza tres resistencias:
 
 **Esquema eléctrico del circuito**
 
-<!-- Añadir esquema de la página 8 -->
+<!-- Añadir esquema eléctrico de la profesora -->
 
 **Diseño del circuito en la protoboard**
 
-<!-- Añadir diseño del enunciado -->
+<!-- Añadir imagen del diseño del enunciado -->
 
 ---
 
@@ -797,22 +799,36 @@ El circuito utiliza tres resistencias:
 
 Para realizar el montaje he utilizado cuatro cables jumper de diferentes colores.
 
+##### Tabla de conexiones del LED
+
 | Componente | Primer extremo | Segundo extremo |
 |---|---|---|
-| Cable azul | GPIO2 | Resistencia de 220 Ω |
-| Resistencia de 220 Ω | Cable azul | Pata positiva del LED |
-| LED rojo | Resistencia de 220 Ω | Cable negro |
-| Primer cable negro | Pata negativa del LED | Carril GND |
-| Cable amarillo | GPIO13 | Primera resistencia de 10 kΩ |
-| Primera resistencia de 10 kΩ | Cable amarillo | Nodo del pulsador |
-| Segunda resistencia de 10 kΩ | Alimentación de 3.3 V | Nodo del pulsador |
-| Segundo cable negro | Otro contacto del pulsador | Carril GND |
+| Cable azul | GPIO2, fila 27 derecha | Fila 40 derecha |
+| Resistencia de 220 Ω | Fila 40 derecha | Zona de fila 44 derecha |
+| LED rojo | Ánodo (+), conectado a la resistencia | Cátodo (-), zona de fila 45 |
+| Cable negro | Fila del cátodo del LED | Carril azul izquierdo, GND |
 
-El cable azul permite controlar el LED mediante GPIO2.
+##### Tabla de conexiones del pulsador
 
-El cable amarillo permite leer el estado del pulsador mediante GPIO13.
+| Componente | Primer extremo | Segundo extremo |
+|---|---|---|
+| Cable amarillo | GPIO13, fila 27 izquierda | Zona de fila 49 izquierda |
+| Primera resistencia de 10 kΩ | Zona de fila 49 izquierda | Nodo del pulsador, zona de fila 55 izquierda |
+| Segunda resistencia de 10 kΩ | Nodo del pulsador, zona de fila 55 derecha | Carril rojo derecho, 3.3 V |
+| Cable negro | Contacto del pulsador, zona de fila 57 izquierda | Carril azul izquierdo, GND |
+| Pulsador | Contactos de señal, zona de fila 55 | Contactos de GND, zona de fila 57 |
 
-Los dos cables negros proporcionan las conexiones a GND del LED y del pulsador.
+Las filas indicadas son referencias aproximadas de mi montaje. Los componentes que deben compartir una conexión tienen que estar conectados a la misma pista eléctrica de la protoboard.
+
+Es importante comprobar que los carriles utilizados reciben realmente GND y 3.3 V.
+
+##### Función de los cables
+
+| Color | Función |
+|---|---|
+| Azul | Conecta GPIO2 con el circuito del LED. |
+| Amarillo | Conecta GPIO13 con el circuito del pulsador. |
+| Negro | Conecta el LED y el pulsador a GND. |
 
 ---
 
@@ -820,16 +836,18 @@ Los dos cables negros proporcionan las conexiones a GND del LED y del pulsador.
 
 Para realizar el montaje he seguido estos pasos:
 
-1. He identificado los pines GPIO2 y GPIO13 de mi placa ESP32-WROVER.
-2. He colocado el LED rojo en la parte derecha de la protoboard.
-3. He conectado el cable azul desde GPIO2 hasta el circuito del LED.
-4. He colocado una resistencia de 220 Ω para proteger el LED.
-5. He conectado la pata negativa del LED a GND mediante un cable negro.
-6. He colocado el pulsador atravesando la separación central de la protoboard.
-7. He conectado el cable amarillo desde GPIO13 hasta una resistencia de 10 kΩ.
-8. He colocado la segunda resistencia de 10 kΩ para mantener estable la entrada del pulsador.
-9. He conectado el otro contacto del pulsador a GND mediante el segundo cable negro.
-10. He revisado las conexiones y he conectado la placa al ordenador mediante USB.
+1. He desconectado el cable USB del ESP32.
+2. He identificado los pines GPIO2 y GPIO13.
+3. He colocado el LED rojo en la parte derecha de la protoboard.
+4. He conectado el cable azul desde GPIO2 hasta el circuito del LED.
+5. He colocado una resistencia de 220 Ω para proteger el LED.
+6. He conectado la pata negativa del LED a GND mediante un cable negro.
+7. He colocado el pulsador atravesando la separación central de la protoboard.
+8. He conectado el cable amarillo desde GPIO13 hasta una resistencia de 10 kΩ.
+9. He colocado la segunda resistencia de 10 kΩ entre 3.3 V y el nodo del pulsador.
+10. He conectado el otro contacto del pulsador a GND mediante el segundo cable negro.
+11. He revisado todas las conexiones.
+12. He conectado nuevamente el ESP32 al ordenador mediante USB.
 
 Al principio he tenido dificultades para identificar las filas de la protoboard y los pines de mi placa.
 
@@ -837,19 +855,19 @@ Después de revisar las conexiones y corregir el montaje, he conseguido que el c
 
 **Fotografía 1 — Conexiones GPIO**
 
-<!-- Añadir fotografía anterior de los GPIO -->
+<!-- Añadir fotografía de los pines -->
 
 **Fotografía 2 — Montaje del LED**
 
-<!-- Añadir fotografía del LED -->
+<!-- Añadir fotografía del LED antes de conectar el pulsador -->
 
 **Fotografía 3 — Montaje del pulsador**
 
-<!-- Añadir fotografía del pulsador -->
+<!-- Añadir fotografía de las resistencias y el pulsador -->
 
-**Fotografía principal — Circuito completo y funcionamiento**
+**Fotografía principal — Circuito completo**
 
-<!-- Añadir aquí mi última fotografía del circuito completo -->
+<!-- Añadir mi última fotografía del montaje completo -->
 
 En esta fotografía se puede observar el montaje final con el LED rojo, el pulsador, las tres resistencias y los cuatro cables jumper conectados a la placa ESP32-WROVER.
 
@@ -857,9 +875,9 @@ En esta fotografía se puede observar el montaje final con el LED rojo, el pulsa
 
 #### 2.1.8. Código Button & LED
 
-Después de montar el circuito, he utilizado el código correspondiente a la práctica Button & LED del repositorio de Freenove.
+Después de montar el circuito, he utilizado el código correspondiente al capítulo 2.1 del repositorio de Freenove.
 
-Este código aparece también en la página 50 del manual de referencia.
+Este código también aparece en la página 50 del manual de referencia.
 
 ```cpp
 #define PIN_LED 2
@@ -879,28 +897,43 @@ void loop() {
 }
 ```
 
-Para cargar el programa he utilizado la siguiente configuración:
+##### Configuración de Arduino IDE
 
 | Configuración | Valor |
 |---|---|
 | Software | Arduino IDE 2.3.11 |
-| Placa | ESP32 Wrover Module |
+| Modelo físico | Freenove ESP32-WROVER |
+| Placa seleccionada | ESP32 Wrover Kit (all versions) |
 | Puerto | COM3 |
-| GPIO LED | 2 |
-| GPIO pulsador | 13 |
+| GPIO del LED | GPIO2 |
+| GPIO del pulsador | GPIO13 |
+| Configuración del LED | OUTPUT |
+| Configuración del pulsador | INPUT |
+| Lenguaje | C/C++ |
 | Sketch | Sketch_02.1_ButtonAndLed.ino |
 
-**Captura — Código Button & LED**
+##### Compilación y carga del programa
 
-<!-- Añadir captura -->
+Primero he pulsado Verify para comprobar que el código no contiene errores de compilación.
 
-**Archivo Sketch**
+Después he pulsado Upload para cargar el programa en la placa ESP32.
 
-<!-- Añadir archivo .ino -->
+Arduino IDE ha mostrado los siguientes mensajes:
 
-**Captura — Carga del programa**
+- `Hash of data verified.`
+- `Hard resetting via RTS pin...`
 
-<!-- Añadir captura -->
+Estos mensajes indican que los datos del programa se han escrito y verificado correctamente y que la placa se ha reiniciado.
+
+**Captura — Selección de la placa, código y carga del programa**
+
+<p align="center">
+  <img width="548" height="502" alt="Código Button and LED y carga correcta" src="https://github.com/user-attachments/assets/0c7f7652-f626-4592-bfc8-fc01eb94c900" />
+</p>
+
+**Archivo Sketch — Button & LED**
+
+<!-- Añadir enlace a Sketch_02.1_ButtonAndLed.ino -->
 
 ---
 
@@ -918,13 +951,18 @@ En caso contrario, se ejecuta la condición `else` y el LED se apaga.
 
 | Instrucción | Función |
 |---|---|
+| `#define` | Define un nombre para el número del pin. |
+| `setup()` | Configura los pines al iniciar el programa. |
+| `loop()` | Repite continuamente las instrucciones. |
 | `pinMode()` | Configura los pines. |
-| `INPUT` | Configura una entrada. |
-| `OUTPUT` | Configura una salida. |
+| `INPUT` | Configura un pin como entrada. |
+| `OUTPUT` | Configura un pin como salida. |
 | `digitalRead()` | Lee el estado del pulsador. |
-| `digitalWrite()` | Controla el LED. |
-| `if` | Comprueba una condición. |
+| `digitalWrite()` | Controla el estado del LED. |
+| `if` | Comprueba si se cumple una condición. |
 | `else` | Ejecuta una acción alternativa. |
+| `HIGH` | Nivel lógico alto. |
+| `LOW` | Nivel lógico bajo. |
 
 ---
 
@@ -943,6 +981,8 @@ El circuito funciona correctamente.
 
 El LED solamente permanece encendido mientras mantengo presionado el pulsador.
 
+Su funcionamiento es parecido al timbre de una puerta.
+
 **Fotografía — LED encendido**
 
 <!-- Añadir fotografía -->
@@ -951,11 +991,13 @@ El LED solamente permanece encendido mientras mantengo presionado el pulsador.
 
 <!-- Añadir fotografía -->
 
+---
+
 #### 2.1.11. Vídeo personal de la práctica
 
 En el siguiente vídeo se muestra el funcionamiento del circuito Button & LED.
 
-<!-- Añadir vídeo -->
+<!-- Añadir vídeo personal -->
 
 ---
 
@@ -969,33 +1011,76 @@ Cuando presiono el botón una vez, el LED se enciende. Cuando vuelvo a presionar
 
 A diferencia de la práctica anterior, no necesito mantener el pulsador presionado continuamente para que el LED permanezca encendido.
 
-El funcionamiento es parecido al interruptor de una lámpara doméstica.
+Su funcionamiento es parecido al interruptor de una lámpara doméstica.
 
 ---
 
-#### 2.2.2. Componentes y montaje
+#### 2.2.2. Lista de componentes
 
-Para realizar esta práctica utilizo los mismos componentes y el mismo montaje del capítulo 2.1.
+Para realizar esta práctica utilizo los mismos materiales que en el capítulo 2.1.
+
+| Componente | Cantidad |
+|---|---|
+| Freenove ESP32-WROVER | 1 |
+| GPIO Extension Board | 1 |
+| Protoboard | 1 |
+| LED rojo | 1 |
+| Pulsador de cuatro patas | 1 |
+| Resistencia de 220 Ω | 1 |
+| Resistencia de 10 kΩ | 2 |
+| Cable jumper azul | 1 |
+| Cable jumper amarillo | 1 |
+| Cable jumper negro | 2 |
+| Cable USB | 1 |
+
+No es necesario modificar las conexiones físicas del circuito.
+
+La diferencia entre las dos prácticas se encuentra en el programa que cargamos en el ESP32.
+
+---
+
+#### 2.2.3. Diseño y conexiones del circuito
+
+Para realizar Mini Table Lamp reutilizo el montaje de Button & LED.
 
 El LED permanece conectado a GPIO2 y el pulsador a GPIO13.
 
-También mantengo las tres resistencias, el cable azul, el cable amarillo y los dos cables negros de GND.
+##### Tabla de conexiones del LED
 
-No es necesario modificar las conexiones físicas, ya que el comportamiento del LED cambia mediante el programa que cargamos en el ESP32.
+| Componente | Primer extremo | Segundo extremo |
+|---|---|---|
+| Cable azul | GPIO2, fila 27 derecha | Fila 40 derecha |
+| Resistencia de 220 Ω | Fila 40 derecha | Zona de fila 44 derecha |
+| LED rojo | Ánodo (+), conectado a la resistencia | Cátodo (-), zona de fila 45 |
+| Cable negro | Fila del cátodo del LED | Carril azul izquierdo, GND |
 
-**Fotografía — Montaje Mini Table Lamp**
+##### Tabla de conexiones del pulsador
 
-<!-- Añadir fotografía del montaje -->
+| Componente | Primer extremo | Segundo extremo |
+|---|---|---|
+| Cable amarillo | GPIO13, fila 27 izquierda | Zona de fila 49 izquierda |
+| Primera resistencia de 10 kΩ | Zona de fila 49 izquierda | Nodo del pulsador, zona de fila 55 izquierda |
+| Segunda resistencia de 10 kΩ | Nodo del pulsador, zona de fila 55 derecha | Carril rojo derecho, 3.3 V |
+| Cable negro | Contacto del pulsador, zona de fila 57 izquierda | Carril azul izquierdo, GND |
+| Pulsador | Contactos de señal, zona de fila 55 | Contactos de GND, zona de fila 57 |
 
-**Esquema del circuito**
+Las posiciones indicadas son referencias aproximadas de mi montaje.
+
+Mantengo las mismas conexiones eléctricas, las tres resistencias y los cuatro cables jumper utilizados en la práctica anterior.
+
+**Esquema eléctrico — Mini Table Lamp**
 
 <!-- Añadir esquema -->
 
+**Fotografía — Montaje completo de Mini Table Lamp**
+
+<!-- Añadir fotografía -->
+
 ---
 
-#### 2.2.3. Código Mini Table Lamp
+#### 2.2.4. Código Mini Table Lamp
 
-Para esta práctica utilizo el código correspondiente al capítulo 2.2 del manual de Freenove, página 53.
+Para realizar esta práctica utilizo el código correspondiente al capítulo 2.2 del manual de Freenove, página 53.
 
 ```cpp
 #define PIN_LED 2
@@ -1025,21 +1110,48 @@ void reverseGPIO(int pin) {
 }
 ```
 
-**Captura — Código Mini Table Lamp**
+##### Configuración de Arduino IDE
+
+| Configuración | Valor |
+|---|---|
+| Software | Arduino IDE 2.3.11 |
+| Modelo físico | Freenove ESP32-WROVER |
+| Placa seleccionada | ESP32 Wrover Kit (all versions) |
+| Puerto | COM3, si no ha cambiado |
+| GPIO del LED | GPIO2 |
+| GPIO del pulsador | GPIO13 |
+| Configuración del LED | OUTPUT |
+| Configuración del pulsador | INPUT |
+| Lenguaje | C/C++ |
+| Sketch | Sketch_02.2_Tablelamp.ino |
+
+##### Compilación y carga del programa
+
+Para cargar el programa sigo estos pasos:
+
+1. Abro Arduino IDE.
+2. Selecciono ESP32 Wrover Kit (all versions).
+3. Compruebo el puerto COM.
+4. Abro el código Mini Table Lamp.
+5. Pulso Verify para comprobar el código.
+6. Pulso Upload para cargar el programa en el ESP32.
+7. Compruebo el funcionamiento de la lámpara.
+
+**Captura — Configuración y código Mini Table Lamp**
 
 <!-- Añadir captura -->
 
-**Archivo Sketch**
-
-<!-- Añadir Sketch_02.2_Tablelamp.ino -->
-
-**Captura — Compilación y carga del código**
+**Captura — Compilación y carga del programa**
 
 <!-- Añadir captura -->
+
+**Archivo Sketch — Mini Table Lamp**
+
+<!-- Añadir enlace a Sketch_02.2_Tablelamp.ino -->
 
 ---
 
-#### 2.2.4. Análisis del código
+#### 2.2.5. Análisis del código
 
 El programa comprueba continuamente el estado del pulsador mediante la función `digitalRead()`.
 
@@ -1049,7 +1161,7 @@ Si el pulsador continúa presionado, ejecuta la función `reverseGPIO()` para ca
 
 Después utiliza la estructura `while` para esperar hasta que el usuario suelte el pulsador.
 
-Finalmente, realiza otra espera de 20 milisegundos para reducir el efecto rebote al soltar el botón.
+Finalmente, realiza otra espera de 20 milisegundos y vuelve a comprobar el estado del pulsador para reducir el efecto rebote.
 
 | Instrucción | Función |
 |---|---|
@@ -1058,26 +1170,34 @@ Finalmente, realiza otra espera de 20 milisegundos para reducir el efecto rebote
 | `delay(20)` | Realiza una espera de 20 milisegundos. |
 | `while` | Espera mientras el pulsador permanece presionado. |
 | `reverseGPIO()` | Invierte el estado del LED. |
+| `digitalWrite()` | Modifica el estado de la salida. |
+| `!` | Invierte un valor lógico. |
 
 ---
 
-#### 2.2.5. Efecto rebote
+#### 2.2.6. Efecto rebote
 
-El efecto rebote se produce cuando los contactos metálicos del pulsador vibran al presionarlo o soltarlo.
+El efecto rebote es un fenómeno que se produce cuando presionamos o soltamos un pulsador.
 
-Estas pequeñas vibraciones pueden hacer que el ESP32 interprete una sola pulsación como varias pulsaciones diferentes.
+Los contactos metálicos pueden producir pequeñas vibraciones antes de alcanzar un estado estable.
+
+Estas vibraciones son demasiado rápidas para que las personas podamos detectarlas, pero el ESP32 puede interpretarlas como varias pulsaciones diferentes.
+
+Esto podría provocar que el LED se encendiera y apagara varias veces con una sola pulsación.
 
 Para reducir este problema utilizamos una técnica llamada antirrebote o debounce.
 
-El programa espera 20 milisegundos y vuelve a comprobar el estado del pulsador antes de cambiar el estado del LED.
+En este programa utilizamos `delay(20)` para esperar 20 milisegundos y volver a comprobar el estado del pulsador.
 
-**Imagen — Efecto rebote**
+De esta manera se reduce la posibilidad de detectar pulsaciones falsas.
+
+**Imagen — Efecto rebote del pulsador**
 
 <!-- Añadir imagen de la página 51 del manual -->
 
 ---
 
-#### 2.2.6. Función reverseGPIO()
+#### 2.2.7. Función reverseGPIO()
 
 La función `reverseGPIO()` permite leer el estado actual de un pin y escribir el valor contrario.
 
@@ -1086,6 +1206,8 @@ void reverseGPIO(int pin) {
   digitalWrite(pin, !digitalRead(pin));
 }
 ```
+
+La función recibe como parámetro el número del pin que queremos controlar.
 
 La función `digitalRead(pin)` lee el estado actual del pin.
 
@@ -1098,26 +1220,28 @@ El operador lógico `!` invierte el valor leído.
 | 1 | 0 |
 | 0 | 1 |
 
-Después, la función `digitalWrite()` escribe el nuevo valor en el pin.
+Después, la función `digitalWrite()` escribe el valor contrario en el pin.
 
-Por lo tanto, si el LED está encendido, se apaga. Si está apagado, se enciende.
+Por lo tanto, si el LED está encendido, la función lo apaga. Si está apagado, lo enciende.
 
 Esto permite utilizar un único pulsador para controlar los dos estados de la lámpara.
 
 ---
 
-#### 2.2.7. Resultado de la práctica
+#### 2.2.8. Resultado de la práctica
 
 El funcionamiento esperado de Mini Table Lamp es el siguiente:
 
-| Acción | Resultado |
-|---|---|
-| Primera pulsación | LED encendido |
-| Soltar el pulsador | LED permanece encendido |
-| Segunda pulsación | LED apagado |
-| Soltar el pulsador | LED permanece apagado |
+| Acción | GPIO13 | Estado del LED |
+|---|---|---|
+| Primera pulsación | LOW | Encendido |
+| Soltar el pulsador | HIGH | Permanece encendido |
+| Segunda pulsación | LOW | Apagado |
+| Soltar el pulsador | HIGH | Permanece apagado |
 
-La principal diferencia respecto a Button & LED es que la lámpara mantiene su estado después de soltar el pulsador.
+El LED cambia de estado con cada pulsación y mantiene su estado después de soltar el botón.
+
+La principal diferencia respecto a Button & LED es que no es necesario mantener el pulsador presionado para que la lámpara permanezca encendida.
 
 **Fotografía 1 — Lámpara encendida**
 
@@ -1127,50 +1251,42 @@ La principal diferencia respecto a Button & LED es que la lámpara mantiene su e
 
 <!-- Añadir fotografía -->
 
-#### 2.2.8. Vídeo personal de la práctica
+---
 
-En el siguiente vídeo se muestra cómo el LED cambia de estado cada vez que presiono el pulsador.
+#### 2.2.9. Vídeo personal de la práctica
 
-<!-- Añadir vídeo -->
+En el siguiente vídeo se muestra el funcionamiento de Mini Table Lamp y cómo el LED cambia de estado cada vez que presiono el pulsador.
 
------
-
-### 6. Conclusión personal
-
-Con esta actividad he aprendido a utilizar un pulsador como dispositivo de entrada y un LED como dispositivo de salida.
-
-También he comprendido cómo el ESP32 puede recibir información, procesarla y ejecutar una acción según las instrucciones del programa.
-
-Al principio me resultaba difícil identificar las conexiones de la protoboard y distinguir los pines GPIO de mi placa, ya que mi modelo ESP32-WROVER es diferente del modelo ESP32-S3 utilizado en el manual.
-
-Durante la actividad he aprendido a revisar las conexiones, identificar los componentes y utilizar el Monitor Serie para diagnosticar posibles problemas.
-
-Además, he comprendido la diferencia entre un pulsador de funcionamiento momentáneo y un sistema que mantiene su estado, como Mini Table Lamp.
-
-Esta práctica me ha ayudado a conocer nuevas estructuras de programación, como if, else y while, y a entender la importancia del efecto rebote en los circuitos electrónicos.
-
-Finalmente, he aprendido que utilizando el mismo circuito podemos conseguir diferentes comportamientos modificando únicamente el código del ESP32.
+<!-- Añadir vídeo personal -->
 
 ---
 
-### 7. Bibliografía y recursos
+### Conclusión personal
+
+Con esta actividad he aprendido a utilizar un pulsador como dispositivo de entrada y un LED como dispositivo de salida.
+
+También he comprendido cómo el ESP32 recibe información, la procesa y ejecuta diferentes acciones según las instrucciones del programa.
+
+Al principio he tenido dificultades para identificar los pines GPIO y realizar las conexiones en la protoboard, ya que mi placa ESP32-WROVER es diferente del modelo ESP32-S3 utilizado en el manual.
+
+Durante la actividad he aprendido a revisar las conexiones, identificar las resistencias y configurar correctamente Arduino IDE.
+
+También he comprendido la diferencia entre un pulsador de funcionamiento momentáneo y un sistema que mantiene su estado, como Mini Table Lamp.
+
+He aprendido a utilizar las estructuras de control `if`, `else` y `while`, además de comprender la función `reverseGPIO()` y la importancia del efecto rebote.
+
+Finalmente, he comprendido que podemos utilizar el mismo circuito electrónico para realizar diferentes funciones modificando únicamente el código del ESP32.
+
+---
+
+### Bibliografía y recursos
 
 - Manual Freenove C Tutorial, capítulo 2, páginas 46-53.
-- Enunciado de la actividad M12UF1A2 — LED + Button.
+- Enunciado M12UF1A2 — LED + Button, páginas 7-10.
 - [Arduino IDE](https://www.arduino.cc/en/software)
 - [Arduino Language Reference](https://docs.arduino.cc/language-reference/)
 - [Repositorio Freenove](https://github.com/Freenove/Freenove_Ultimate_Starter_Kit_for_ESP32/tree/master/C/Sketches)
 - [Página oficial de Freenove](https://www.freenove.com/)
-
-[↑ Volver al índice](#2-índice-general)
-
----
-
-
-[↑ Volver al índice](#2-índice-general)
-
----
-
 
 [↑ Volver al índice](#2-índice-general)
 
