@@ -516,7 +516,6 @@ Aquí añadiré las fotografías del circuito.
 
 <img width="1277" height="1955" alt="1000168281" src="https://github.com/user-attachments/assets/221a0e9e-9ba1-4a73-9026-e0f461f6d01e" />
 
-
 **Captura 2 — Conexión del LED**
 
 <img width="3056" height="3056" alt="1000166728" src="https://github.com/user-attachments/assets/cd6cfb45-74ce-4675-a579-180b9266fc38" />
@@ -527,9 +526,7 @@ Aquí añadiré las fotografías del circuito.
 
 **Captura 4 — Funcionamiento del LED**
 
-
 https://github.com/user-attachments/assets/48c9a594-656d-4e4d-be16-7d4a82ece9f9
-
 
 ---
 
@@ -564,7 +561,6 @@ Para montar el semáforo he utilizado estos materiales:
 #### 3.3. Diseño del circuito en Draw.io
 
 <img width="531" height="282" alt="image" src="https://github.com/user-attachments/assets/6c8ea9af-1579-4428-a2cb-0107c5191144" />
-
 
 #### 3.4. Conexiones de la protoboard
 
@@ -634,7 +630,6 @@ void loop() {
 
 <img width="859" height="539" alt="image" src="https://github.com/user-attachments/assets/121103b1-5017-4c0e-b209-7b2190cf7f23" />
 
-
 ### ¿Cómo funciona mi código?
 
 Primero se enciende el LED rojo durante 3 segundos.
@@ -682,7 +677,6 @@ Para comprobarlo, también he grabado un vídeo donde se puede ver el funcionami
 En este vídeo muestro el funcionamiento del semáforo que he montado con la placa ESP32. Los tres LED se encienden uno detrás de otro.
 
 https://github.com/user-attachments/assets/42677446-6aaa-4988-a1eb-3cb9592470c9
-
 
 
 #### 3.9. Evidencias
@@ -853,23 +847,11 @@ Al principio he tenido dificultades para identificar las filas de la protoboard 
 
 Después de revisar las conexiones y corregir el montaje, he conseguido que el circuito funcione correctamente.
 
-**Fotografía 1 — Conexiones GPIO**
-
-<!-- Añadir fotografía de los pines -->
-
-**Fotografía 2 — Montaje del LED**
-
-<!-- Añadir fotografía del LED antes de conectar el pulsador -->
-
-**Fotografía 3 — Montaje del pulsador**
-
-<!-- Añadir fotografía de las resistencias y el pulsador -->
-
 **Fotografía principal — Circuito completo**
 
-
-
 En esta fotografía se puede observar el montaje final con el LED rojo, el pulsador, las tres resistencias y los cuatro cables jumper conectados a la placa ESP32-WROVER.
+
+<img width="1204" height="1599" alt="Fottographia completo" src="https://github.com/user-attachments/assets/0230d2ba-79a1-4d9d-80de-137d66ba7562" />
 
 ---
 
@@ -985,7 +967,7 @@ Su funcionamiento es parecido al timbre de una puerta.
 
 **Fotografía — LED encendido**
 
-<img width="224" height="400" alt="image" src="https://github.com/user-attachments/assets/3ecee6f4-92ad-4205-8686-5e1e3c7af244" />
+<img width="1204" height="1500" alt="image" src="https://github.com/user-attachments/assets/3ecee6f4-92ad-4205-8686-5e1e3c7af244" />
 
 
 **Fotografía — LED apagado**
@@ -1036,7 +1018,9 @@ No es necesario modificar las conexiones físicas del circuito.
 
 La diferencia entre las dos prácticas se encuentra en el programa que cargamos en el ESP32.
 
----
+
+<img width="1188" height="1598" alt="Materiales utilizados" src="https://github.com/user-attachments/assets/f2c08f42-b2a5-43ab-8573-7ebeb6225692" />
+
 
 #### 2.2.3. Diseño y conexiones del circuito
 
