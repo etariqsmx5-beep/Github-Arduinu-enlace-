@@ -985,19 +985,18 @@ Su funcionamiento es parecido al timbre de una puerta.
 
 **Fotografía — LED encendido**
 
-<!-- Añadir fotografía -->
+<img width="224" height="400" alt="image" src="https://github.com/user-attachments/assets/3ecee6f4-92ad-4205-8686-5e1e3c7af244" />
+
 
 **Fotografía — LED apagado**
 
-<!-- Añadir fotografía -->
+<img width="1204" height="1599" alt="apagada" src="https://github.com/user-attachments/assets/34b437bb-5f09-46ba-b036-6385762584a1" />
 
 ---
 
 #### 2.1.11. Vídeo personal de la práctica
 
-En el siguiente vídeo se muestra el funcionamiento del circuito Button & LED.
-
-<!-- Añadir vídeo personal -->
+https://github.com/user-attachments/assets/018f1dc8-4c6e-40c0-8f06-7aec015517ec
 
 ---
 
@@ -1074,7 +1073,7 @@ Mantengo las mismas conexiones eléctricas, las tres resistencias y los cuatro c
 
 **Fotografía — Montaje completo de Mini Table Lamp**
 
-<!-- Añadir fotografía -->
+<img width="710" height="1399" alt="montaje completo de mii tabla" src="https://github.com/user-attachments/assets/4b805212-e6ef-4ffc-b774-c2479380130d" />
 
 ---
 
@@ -1195,7 +1194,7 @@ De esta manera se reduce la posibilidad de detectar pulsaciones falsas.
 
 **Imagen — Efecto rebote del pulsador**
 
-<!-- Añadir imagen de la página 51 del manual -->
+<img width="1050" height="1586" alt="efecte rebote" src="https://github.com/user-attachments/assets/02d67ed5-53ec-41db-bd35-b4153550bd73" />
 
 ---
 
@@ -1247,11 +1246,12 @@ La principal diferencia respecto a Button & LED es que no es necesario mantener 
 
 **Fotografía 1 — Lámpara encendida**
 
-<!-- Añadir fotografía -->
+<img width="1050" height="1586" alt="efecte rebote" src="https://github.com/user-attachments/assets/9b788d2c-2cb6-4f92-9c62-fda4085d46b1" />
+
 
 **Fotografía 2 — Lámpara apagada**
 
-<!-- Añadir fotografía -->
+<img width="1204" height="1599" alt="apagada" src="https://github.com/user-attachments/assets/beece6ab-8b71-4e81-99c9-4e4c4a7d6a15" />
 
 ---
 
@@ -1259,7 +1259,7 @@ La principal diferencia respecto a Button & LED es que no es necesario mantener 
 
 En el siguiente vídeo se muestra el funcionamiento de Mini Table Lamp y cómo el LED cambia de estado cada vez que presiono el pulsador.
 
-<!-- Añadir vídeo personal -->
+https://github.com/user-attachments/assets/fc89491b-136b-4696-b6d5-5856888440df
 
 ---
 
