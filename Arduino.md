@@ -2238,29 +2238,31 @@ En lugar de saltar de rojo a verde, mostrará también las tonalidades intermedi
 
 El ciclo completo de 256 pasos con pausas de 20 milisegundos dura aproximadamente 5,12 segundos, sin contar el tiempo de ejecución de las instrucciones.
 
-**Resultado de mi prueba:** pendiente de comprobar.
+**Resultado de mi prueba:**
 
 ### 5.3.7. Evidencias
 
 **Captura 1 — Código del degradado**
 
-<!-- Añadir captura de Arduino IDE. -->
+<img width="272" height="419" alt="image" src="https://github.com/user-attachments/assets/d5020356-cfc7-4a9c-9253-f0eeed7b3f36" />
+
+<img width="500" height="476" alt="image" src="https://github.com/user-attachments/assets/7212bd28-c23c-468d-b1e0-a32fc10bab95" />
 
 **Fotografía 1 — Primer color**
 
-<!-- Añadir fotografía del LED. -->
+<img width="602" height="1600" alt="image" src="https://github.com/user-attachments/assets/b117fe70-6068-42c8-b8c1-1bdad153c7af" />
 
 **Fotografía 2 — Color intermedio**
 
-<!-- Añadir fotografía del LED mostrando otro color. -->
+<img width="717" height="1600" alt="image" src="https://github.com/user-attachments/assets/674b5072-eb47-4ebe-a2dc-9e0ebacf1599" />
 
 ### 5.3.8. Vídeo personal del proyecto 5.3
 
-En este vídeo mostraré cómo el LED RGB realiza una transición suave entre diferentes colores.
+https://github.com/user-attachments/assets/e06179bb-f4e0-4c87-b740-d367a5257da5
 
-<!-- Añadir vídeo del degradado después de realizar la prueba. -->
+https://github.com/user-attachments/assets/b3ae7c2b-afe9-49f9-aa07-45a271a91020
 
-### 5.3.9. Preguntas del profesor
+### 5.3.9. Preguntas
 
 #### Pregunta 1. ¿Qué diferencia hay respecto al proyecto anterior y qué es un gradiente?
 
