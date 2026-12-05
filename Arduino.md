@@ -1349,14 +1349,19 @@ Para realizar esta actividad he utilizado los siguientes componentes:
 | Protoboard | 1 | Montar el circuito sin soldar. |
 | LED RGB de ánodo común | 1 | Mostrar diferentes colores. |
 | Resistencia de 220 Ω | 3 | Limitar la corriente de cada color. |
-| Cables jumper | 4 | Tres para los canales RGB y uno para el positivo común. |
-| Cable USB | 1 | Conectar la placa al ordenador. |
+| Cable jumper rojo | 1 | Conectar GPIO4 con el canal rojo. |
+| Cable jumper verde | 1 | Conectar GPIO0 con el canal verde. |
+| Cable jumper azul | 1 | Conectar GPIO2 con el canal azul. |
+| Cable jumper amarillo | 1 | Conectar 3,3 V con la pata común positiva. |
+| Cable USB | 1 | Conectar el ESP32 al ordenador y cargar los programas. |
+
+En total, he utilizado cuatro cables jumper y tres resistencias de 220 Ω.
 
 #### 3.1. Fotografía de los materiales
 
 **Fotografía — Materiales utilizados en la actividad A3**
 
-<img width="1080" height="1238" alt="image" src="https://github.com/user-attachments/assets/fc0691c8-d8df-499e-905e-e8332a088bfd" />
+<img width="700" height="738" alt="image" src="https://github.com/user-attachments/assets/fc0691c8-d8df-499e-905e-e8332a088bfd" />
 
 ---
 
