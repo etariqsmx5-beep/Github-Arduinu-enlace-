@@ -1420,16 +1420,13 @@ La pata común suele ser la más larga en este tipo de LED. Antes de conectarlo 
 
 **Esquema original — Conexión del Hardware**
 
-<!-- Añadir aquí la imagen del circuito proporcionada por el profesor. -->
-<!-- La imagen debe mostrar las tres resistencias, el LED RGB y el cable amarillo de 3,3 V. -->
+<img width="186" height="326" alt="currected " src="https://github.com/user-attachments/assets/59028293-8fda-48fb-bea9-72a8c7c2db38" />
 
 #### 4.5. Tabla de conexiones de mi protoboard (primer y segundo extremo)
 
-He preparado el diseño del profesor para mi **ESP32-WROVER** utilizando los pines **GPIO4 (rojo), GPIO0 (verde) y GPIO2 (azul)**.
+He preparado el diseño para mi **ESP32-WROVER** utilizando los pines **GPIO4 (rojo), GPIO0 (verde) y GPIO2 (azul)**.
 
 En esta distribución el LED está en el **lado A–E** y las tres resistencias cruzan la ranura central hacia el lado **F–J**.
-
-**Atención:** las coordenadas siguientes describen el diseño elegido. Debo compararlas con la protoboard montada antes de escribir que son los agujeros exactos de mis fotografías.
 
 ##### 4.5.1. Colocación del LED RGB
 
@@ -1610,13 +1607,15 @@ Después he seguido estos pasos:
 
 #### 5.2. Fotografía de las conexiones
 
+<img width="600" height="1600" alt="image" src="https://github.com/user-attachments/assets/37131c16-09d5-4a34-b2e5-bf073938ddae" />
+
 **Fotografía — Resistencias, cables y LED RGB**
 
-<img width="900" height="1600" alt="image" src="https://github.com/user-attachments/assets/be5cd24d-ed93-4117-b62f-897cb284ceff" />
+<img width="600" height="800" alt="image" src="https://github.com/user-attachments/assets/be5cd24d-ed93-4117-b62f-897cb284ceff" />
 
-<img width="900" height="1600" alt="image" src="https://github.com/user-attachments/assets/c4785dfb-26d8-43a3-9f67-ced8bfeed00e" />
+<img width="600" height="800" alt="image" src="https://github.com/user-attachments/assets/c4785dfb-26d8-43a3-9f67-ced8bfeed00e" />
 
-<img width="1080" height="1444" alt="image" src="https://github.com/user-attachments/assets/fd1b5134-a42a-408f-876b-f3316b058c83" />
+<img width="880" height="944" alt="image" src="https://github.com/user-attachments/assets/fd1b5134-a42a-408f-876b-f3316b058c83" />
 
 ---
 
