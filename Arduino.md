@@ -1278,7 +1278,6 @@ Finalmente, he comprendido que podemos utilizar el mismo circuito electrónico p
 
 ---
 
-
 ## A3
 
 ### LED RGB
@@ -1351,7 +1350,7 @@ Para realizar esta actividad he utilizado los siguientes componentes:
 | Protoboard | 1 | Montar el circuito sin soldar. |
 | LED RGB de ánodo común | 1 | Mostrar diferentes colores. |
 | Resistencia de 220 Ω | 3 | Limitar la corriente de cada color. |
-| Cables jumper | 4 o más | Conectar los componentes. |
+| Cables jumper | 4 | Tres para los canales RGB y uno para el positivo común. |
 | Cable USB | 1 | Conectar la placa al ordenador. |
 
 #### 3.1. Fotografía de los materiales
@@ -1414,74 +1413,171 @@ Según el modelo representado en el documento, las patas del LED son:
 
 La pata común suele ser la más larga en este tipo de LED. Antes de conectarlo es importante comprobar su orientación y el orden de las patas.
 
-#### 4.4. Diseño:
+#### 4.4. Diseño
 
 **Esquema original — Conexión del Hardware**
 
 <!-- Añadir aquí la imagen del circuito proporcionada por el profesor. -->
 <!-- La imagen debe mostrar las tres resistencias, el LED RGB y el cable amarillo de 3,3 V. -->
 
-#### 4.5. Tabla de conexiones de mi protoboard
+#### 4.5. Tabla de conexiones de mi protoboard (primer y segundo extremo)
 
-Para reproducir el circuito, he utilizado como referencia las siguientes posiciones.
+He preparado el diseño del profesor para mi **ESP32-WROVER** utilizando los pines **GPIO4 (rojo), GPIO0 (verde) y GPIO2 (azul)**.
+
+En esta distribución el LED está en el **lado A–E** y las tres resistencias cruzan la ranura central hacia el lado **F–J**.
+
+**Atención:** las coordenadas siguientes describen el diseño elegido. Debo compararlas con la protoboard montada antes de escribir que son los agujeros exactos de mis fotografías.
 
 ##### 4.5.1. Colocación del LED RGB
 
-| Pata del LED | Agujero |
-|---|---|
-| Roja (R) | H48 |
-| Común positiva (+) | H49 |
-| Verde (G) | H50 |
-| Azul (B) | H51 |
+| Pata del LED | Primer extremo (componente) | Segundo extremo (agujero) |
+|---|---|---|
+| Roja (R) | Pata del canal rojo | A40 |
+| Común positiva (+) | Pata común del LED | A41 |
+| Verde (G) | Pata del canal verde | A42 |
+| Azul (B) | Pata del canal azul | A43 |
 
-##### 4.5.2. Conexión de las resistencias
+Las cuatro patas se colocan en **filas distintas**.
+
+Este orden de posiciones solo es válido si el LED se orienta de modo que sus patas sean realmente **R–común (+)–G–B**.
+
+La pata más larga suele ser la común, pero debo verificar el componente físico.
+
+##### 4.5.2. Conexión de las tres resistencias
 
 | Resistencia | Primer extremo | Segundo extremo |
 |---|---|---|
-| Roja, 220 Ω | F42 | F48 |
-| Verde, 220 Ω | G43 | G50 |
-| Azul, 220 Ω | J44 | J51 |
+| Roja, 220 Ω | E40 | H40 |
+| Verde, 220 Ω | E42 | H42 |
+| Azul, 220 Ω | E43 | H43 |
 
-##### 4.5.3. Conexión de los cables
+Cada resistencia tiene un extremo en **A–E** y otro en **F–J**.
+
+Las resistencias cruzan la ranura central y limitan la corriente de los tres canales.
+
+##### 4.5.3. Conexión de los cuatro cables jumper
 
 | Cable | Primer extremo | Segundo extremo |
 |---|---|---|
-| Rojo | GPIO4 | I42 |
-| Verde | GPIO0 | I43 |
-| Azul | GPIO2 | I44 |
-| Alimentación | Pin 3.3V | Carril positivo de 3,3 V |
-| Amarillo | Carril positivo de 3,3 V | J49 |
+| Rojo | J25 (solo si esa fila corresponde eléctricamente a GPIO4) | J40 |
+| Verde | GPIO0 (pin identificado en la placa) | J42 |
+| Azul | GPIO2 (pin identificado en la placa) | J43 |
+| Amarillo | EXT-3.3V de la Extension Board | D41 |
 
-**Nota:** estas posiciones son la distribución de referencia preparada para mi protoboard. Antes de entregar la práctica debo comprobar que coinciden con las posiciones reales de mi circuito.
+**Utilizo cuatro cables, no cinco.**
 
-El carril positivo debe recibir 3,3 V, nunca 5 V.
+El amarillo conecta **directamente** EXT-3.3V con D41; no necesito un cable adicional para alimentar el carril positivo.
+
+No debo conectar la pata común a 5 V.
+
+**Comprobación de J25:** J25 solo es una conexión GPIO4 cuando GPIO4 de mi Extension Board comparte la misma fila conectada o se ha comprobado continuidad con ese agujero.
+
+Debo fijarme en la etiqueta **4** de la placa negra y no confiar únicamente en el número 25.
+
+Para GPIO0 y GPIO2 debo identificar sus pines marcados **0** y **2**.
+
+##### 4.5.4. Esquema de las filas de la protoboard
+
+```text
+            A  B  C  D  E   |   F  G  H  I  J
+
+Fila 40:    R  ·  ·  ·  E40 ─[220 Ω]─ H40 ─ J40 ← GPIO4
+
+Fila 41:    +  ·  ·  D41          3.3V (amarillo)
+
+Fila 42:    G  ·  ·  ·  E42 ─[220 Ω]─ H42 ─ J42 ← GPIO0
+
+Fila 43:    B  ·  ·  ·  E43 ─[220 Ω]─ H43 ─ J43 ← GPIO2
+
+                   ranura central
+```
+
+Este dibujo es esquemático. Las conexiones y filas de la tabla anterior son la referencia.
 
 #### 4.6. ¿Por qué funciona el circuito?
 
-En una protoboard, los cinco agujeros de una misma fila y del mismo lado están conectados internamente.
+Los cinco agujeros de **A a E** en una misma fila están conectados internamente.
 
-Por ejemplo:
+Ocurre lo mismo entre **F y J**.
 
-- F42 y I42 están conectados.
-- F48 y H48 están conectados.
-- G50 y H50 están conectados.
-- J51 y H51 están conectados.
+Sin embargo, la ranura central separa ambos grupos.
 
-El recorrido de la corriente para encender el canal rojo es:
+| Agujeros | ¿Están conectados? | Explicación |
+|---|---|---|
+| A40 y E40 | Sí | Misma fila y lado A–E |
+| H40 y J40 | Sí | Misma fila y lado F–J |
+| E40 y H40 | A través de la resistencia | La ranura central separa los dos lados |
+| A41 y D41 | Sí | Misma fila y lado A–E |
+| A42 y E42 | Sí | Misma fila y lado A–E |
+| H42 y J42 | Sí | Misma fila y lado F–J |
+| A43 y E43 | Sí | Misma fila y lado A–E |
+| H43 y J43 | Sí | Misma fila y lado F–J |
+
+En el **LED RGB de ánodo común**, la corriente circula desde el positivo de 3,3 V hacia el GPIO cuando ese canal se activa a nivel bajo.
+
+##### 4.6.1. Recorrido del canal rojo
 
 ```text
-3.3V
- |
-Pata común positiva (+)
- |
-Canal rojo del LED
- |
-H48 → F48 → Resistencia 220 Ω → F42 → I42 → GPIO4
+EXT-3.3V
+   |
+Cable amarillo
+   |
+  D41 → A41 (común +)
+          |
+      LED rojo
+          |
+A40 → E40 → [220 Ω] → H40 → J40
+                               |
+                         Cable rojo
+                               |
+                         J25 → GPIO4
 ```
 
-El mismo funcionamiento se repite en los canales verde y azul.
+J25 debe estar conectado eléctricamente a GPIO4.
 
-Las resistencias limitan la corriente para proteger el LED.
+##### 4.6.2. Recorrido del canal verde
+
+```text
+3.3V → D41 → A41 (común +)
+                 |
+             LED verde
+                 |
+A42 → E42 → [220 Ω] → H42 → J42
+                               |
+                           Cable verde
+                               |
+                             GPIO0
+```
+
+##### 4.6.3. Recorrido del canal azul
+
+```text
+3.3V → D41 → A41 (común +)
+                 |
+              LED azul
+                 |
+A43 → E43 → [220 Ω] → H43 → J43
+                               |
+                           Cable azul
+                               |
+                             GPIO2
+```
+
+**¿Para qué sirven las resistencias?**
+
+Limitan la corriente de cada color y protegen tanto el LED como los pines del ESP32.
+
+No deben omitirse.
+
+##### 4.6.4. Comprobación antes de encender
+
+1. Desconectar el cable USB.
+2. Verificar que la pata común del LED es realmente la positiva y llega a D41.
+3. Verificar que el cable amarillo procede de **EXT-3.3V**, no de 5V ni de GND.
+4. Confirmar que cada resistencia está **en serie** con uno de los canales de color.
+5. Comprobar que no hay patas metálicas que unan accidentalmente dos filas.
+6. Confirmar que **J25 equivale realmente a GPIO4** en mi Extension Board.
+7. Solo después, conectar el USB y cargar el programa de prueba.
 
 ---
 
@@ -1493,14 +1589,14 @@ Después he seguido estos pasos:
 
 1. He colocado el ESP32-WROVER en la GPIO Extension Board.
 2. He identificado los pines GPIO4, GPIO0 y GPIO2.
-3. He colocado el LED RGB en la parte derecha de la protoboard.
+3. En el diseño del lado A–E, coloco las patas R, común (+), G y B en A40, A41, A42 y A43; comparo esta distribución con mi circuito real.
 4. He comprobado cuál es la pata común positiva.
-5. He colocado tres resistencias de 220 Ω encima del LED RGB, siguiendo la distribución del profesor.
-6. He conectado GPIO4 a la resistencia del canal rojo.
-7. He conectado GPIO0 a la resistencia del canal verde.
-8. He conectado GPIO2 a la resistencia del canal azul.
-9. He conectado la pata común al carril de 3,3 V mediante el cable amarillo.
-10. He revisado que no existieran cortocircuitos.
+5. Coloco tres resistencias de 220 Ω cruzando la ranura central: E40–H40, E42–H42 y E43–H43.
+6. Conecto el cable rojo de J25 (únicamente si está unido a GPIO4) hasta J40.
+7. Conecto el pin identificado como GPIO0 a J42 con el cable verde.
+8. Conecto el pin identificado como GPIO2 a J43 con el cable azul.
+9. Conecto el cable amarillo directamente entre EXT-3.3V y D41 (pata común positiva).
+10. Reviso que no haya cortocircuitos y compruebo que J25 corresponde eléctricamente a GPIO4.
 11. Finalmente, he conectado el ESP32 al ordenador mediante USB.
 
 #### 5.1. Fotografía del montaje completo
@@ -1542,6 +1638,49 @@ Para cargar cada programa he seguido estos pasos:
 5. Pulsar `Verify` para comprobar los errores.
 6. Pulsar `Upload` para cargar el programa.
 7. Observar el funcionamiento del LED RGB.
+
+#### 6.1. Prueba previa de los tres canales (opcional)
+
+Antes de realizar los proyectos, puedo comprobar que el cable rojo realmente controla **R**, el verde controla **G** y el azul controla **B**.
+
+Utilizo el mismo `setColor()` que en el proyecto 5.1:
+
+```cpp
+const int ledPins[] = {4, 0, 2};
+
+void setColor(int rojo, int verde, int azul) {
+  analogWrite(ledPins[0], 255 - rojo);
+  analogWrite(ledPins[1], 255 - verde);
+  analogWrite(ledPins[2], 255 - azul);
+}
+
+void setup() {
+  for (int i = 0; i < 3; i++)
+    pinMode(ledPins[i], OUTPUT);
+
+  setColor(0, 0, 0);
+}
+
+void loop() {
+  setColor(255, 0, 0);
+  delay(2000);
+
+  setColor(0, 255, 0);
+  delay(2000);
+
+  setColor(0, 0, 255);
+  delay(2000);
+}
+```
+
+| Momento | Resultado esperado |
+|---|---|
+| Primeros 2 segundos | LED rojo |
+| Siguientes 2 segundos | LED verde |
+| Siguientes 2 segundos | LED azul |
+| Después | La secuencia se repite |
+
+Esta prueba permite comprobar las conexiones, pero no sustituye al código original del proyecto 5.1.
 
 ---
 
@@ -1674,14 +1813,11 @@ Esto ocurre porque el programa genera diferentes intensidades para los tres cana
 
 **Captura 1 — Código del proyecto 5.1**
 
-
 <img width="742" height="707" alt="image" src="https://github.com/user-attachments/assets/3c30b77d-f745-4036-8c55-d5be28cf00ec" />
-
 
 **Captura 2 — Programa cargado correctamente**
 
 <img width="883" height="597" alt="image" src="https://github.com/user-attachments/assets/a49ddb8b-b4b4-4b31-9341-9c72a5e66283" />
-
 
 **Fotografía 1 — LED RGB encendido**
 
@@ -1697,7 +1833,7 @@ En este vídeo muestro el funcionamiento del LED RGB y cómo cambia automáticam
 
 <!-- Añadir aquí el enlace al vídeo personal de 5.1. -->
 
-### 5.1.8. Preguntas: 
+### 5.1.8. Preguntas
 
 #### Pregunta 1. ¿Qué diferencias existen entre un LED normal y un LED RGB?
 
@@ -2204,11 +2340,6 @@ Esta actividad me ayuda a comprender cómo un mismo circuito electrónico puede 
 - [Espressif — LED Control y PWM](https://docs.espressif.com/projects/arduino-esp32/en/latest/libraries/ledc.html)
 - [Guía de migración Arduino-ESP32 2.x a 3.0](https://docs.espressif.com/projects/arduino-esp32/en/latest/migration_guides/2.x_to_3.0.html)
 - [Freenove](https://www.freenove.com/)
-
----
-
-
-[↑ Volver al índice](#2-índice-general)
 
 ---
 
