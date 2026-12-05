@@ -1602,13 +1602,17 @@ Después he seguido estos pasos:
 
 **Fotografía — Circuito LED RGB con ESP32-WROVER**
 
-<!-- Añadir aquí mi fotografía del circuito terminado. -->
+<img width="692" height="1601" alt="image" src="https://github.com/user-attachments/assets/9376af63-717c-4313-9498-a50a4f12400a" />
 
 #### 5.2. Fotografía de las conexiones
 
 **Fotografía — Resistencias, cables y LED RGB**
 
-<!-- Añadir fotografía cercana de las conexiones. -->
+<img width="900" height="1600" alt="image" src="https://github.com/user-attachments/assets/be5cd24d-ed93-4117-b62f-897cb284ceff" />
+
+<img width="900" height="1600" alt="image" src="https://github.com/user-attachments/assets/c4785dfb-26d8-43a3-9f67-ced8bfeed00e" />
+
+<img width="1080" height="1444" alt="image" src="https://github.com/user-attachments/assets/fd1b5134-a42a-408f-876b-f3316b058c83" />
 
 ---
 
