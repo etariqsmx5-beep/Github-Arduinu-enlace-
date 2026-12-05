@@ -1675,12 +1675,12 @@ Esto ocurre porque el programa genera diferentes intensidades para los tres cana
 **Captura 1 — Código del proyecto 5.1**
 
 
-<img width="342" height="307" alt="image" src="https://github.com/user-attachments/assets/3c30b77d-f745-4036-8c55-d5be28cf00ec" />
+<img width="742" height="707" alt="image" src="https://github.com/user-attachments/assets/3c30b77d-f745-4036-8c55-d5be28cf00ec" />
 
 
 **Captura 2 — Programa cargado correctamente**
 
-<img width="783" height="497" alt="image" src="https://github.com/user-attachments/assets/a49ddb8b-b4b4-4b31-9341-9c72a5e66283" />
+<img width="883" height="597" alt="image" src="https://github.com/user-attachments/assets/a49ddb8b-b4b4-4b31-9341-9c72a5e66283" />
 
 
 **Fotografía 1 — LED RGB encendido**
@@ -1697,7 +1697,7 @@ En este vídeo muestro el funcionamiento del LED RGB y cómo cambia automáticam
 
 <!-- Añadir aquí el enlace al vídeo personal de 5.1. -->
 
-### 5.1.8. Preguntas del profesor
+### 5.1.8. Preguntas: 
 
 #### Pregunta 1. ¿Qué diferencias existen entre un LED normal y un LED RGB?
 
