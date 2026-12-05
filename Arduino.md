@@ -1816,15 +1816,15 @@ Esto ocurre porque el programa genera diferentes intensidades para los tres cana
 
 **Captura 1 — Código del proyecto 5.1**
 
-<img width="742" height="707" alt="image" src="https://github.com/user-attachments/assets/3c30b77d-f745-4036-8c55-d5be28cf00ec" />
+<img width="541" height="388" alt="image" src="https://github.com/user-attachments/assets/daaf086e-d4e2-47db-bb87-bb06dafce1e8" />
 
 **Captura 2 — Programa cargado correctamente**
 
-<img width="883" height="597" alt="image" src="https://github.com/user-attachments/assets/a49ddb8b-b4b4-4b31-9341-9c72a5e66283" />
+<img width="543" height="479" alt="image" src="https://github.com/user-attachments/assets/2906711c-fb77-48f4-9928-26f6b755e75e" />
 
 **Fotografía 1 — LED RGB encendido**
 
-<!-- Añadir fotografía del LED encendido. -->
+<img width="970" height="1600" alt="image" src="https://github.com/user-attachments/assets/07ecb1e2-8853-4c57-982d-7a356474ced3" />
 
 **Fotografía 2 — Otro color del LED RGB**
 
@@ -1832,9 +1832,13 @@ Esto ocurre porque el programa genera diferentes intensidades para los tres cana
 
 ### 5.1.7. Vídeo personal del proyecto 5.1
 
-En este vídeo muestro el funcionamiento del LED RGB y cómo cambia automáticamente entre diferentes colores.
+https://github.com/user-attachments/assets/86fb9ac9-3eb8-40c1-9a14-d6478304036f
 
-<!-- Añadir aquí el enlace al vídeo personal de 5.1. -->
+
+
+https://github.com/user-attachments/assets/15936586-acb9-4a8c-aab8-f8d0461c2b1a
+
+
 
 ### 5.1.8. Preguntas
 
