@@ -1,4 +1,4 @@
-
+<img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/a39168d6-2dfe-41c3-b279-ed59695b7d61" />
 # ARDUINO & ESP32
 
 ## Cuaderno de prácticas y documentación técnica
@@ -1898,14 +1898,20 @@ En este proyecto vamos a aprender a controlar el color del LED RGB utilizando va
 
 A diferencia del proyecto anterior, no utilizaremos números aleatorios para seleccionar los colores.
 
-Vamos a elegir dos colores:
+He elegido dos colores:
 
-- Naranja.
-- Violeta.
+- Rojo.
+- Amarillo.
+
+El objetivo es conseguir que el LED RGB muestre el color rojo durante 2 segundos y después el amarillo durante otros 2 segundos.
+
+Para ello utilizamos la función `setColor()`.
+
+---
 
 ### 5.2.2. Código Arduino utilizado
 
-Utilizamos los mismos GPIO y la misma función `setColor()`.
+Utilizamos los mismos GPIO y la misma función `setColor()` del proyecto 5.1.
 
 ```cpp
 const int ledPins[] = {4, 0, 2};
@@ -1924,15 +1930,16 @@ void setup() {
 }
 
 void loop() {
-  // Color naranja
-  setColor(255, 100, 0);
+  // Color rojo
+  setColor(255, 0, 0);
   delay(2000);
 
-  // Color violeta
-  setColor(150, 0, 255);
+  // Color amarillo
+  setColor(255, 255, 0);
   delay(2000);
 }
-```
+
+---
 
 ### 5.2.3. Explicación del código
 
@@ -1940,64 +1947,95 @@ En este programa no utilizamos la función `random()` para elegir los colores.
 
 En su lugar, indicamos directamente los valores de rojo, verde y azul.
 
-Primero ejecutamos:
+**Primero ejecutamos:**
 
 ```cpp
-setColor(255, 100, 0);
+setColor(255, 0, 0);
 delay(2000);
 ```
 
-Esto produce una luz naranja durante dos segundos.
+Esto enciende solamente el canal rojo durante 2 segundos.
 
-Después ejecutamos:
+**Después ejecutamos:**
 
 ```cpp
-setColor(150, 0, 255);
+setColor(255, 255, 0);
 delay(2000);
 ```
 
-Esto produce una luz violeta durante otros dos segundos.
+Esto enciende los canales rojo y verde al máximo y apaga el azul.
 
-Como el código está dentro de `loop()`, la secuencia se repite continuamente.
+La mezcla de luz roja y verde produce el color amarillo.
+
+Como las instrucciones están dentro de `loop()`, la secuencia se repite continuamente.
+
+---
 
 ### 5.2.4. Tabla de colores utilizados
 
 | Color | Rojo | Verde | Azul | Tiempo |
 |---|---|---|---|---|
-| Naranja | 255 | 100 | 0 | 2 segundos |
-| Violeta | 150 | 0 | 255 | 2 segundos |
+| Rojo | 255 | 0 | 0 | 2 segundos |
+| Amarillo | 255 | 255 | 0 | 2 segundos |
+
+**¿Por qué aparece el rojo?**
+
+Porque el canal rojo tiene intensidad máxima (255) y los canales verde y azul están apagados (0).
+
+**¿Por qué aparece el amarillo?**
+
+Porque mezclamos la luz roja (255) con la luz verde (255), mientras el canal azul permanece apagado.
+
+No necesitamos un LED amarillo independiente.
+
+---
 
 ### 5.2.5. Resultado esperado
 
-El LED RGB debe alternar entre naranja y violeta.
+El LED RGB debe alternar entre rojo y amarillo.
 
-Primero muestra naranja durante dos segundos y después violeta durante dos segundos.
+Primero muestra rojo durante 2 segundos y después amarillo durante otros 2 segundos.
 
 El proceso se repite continuamente.
 
+| Tiempo | Color esperado |
+|---|---|
+| 0–2 segundos | Rojo |
+| 2–4 segundos | Amarillo |
+| 4–6 segundos | Rojo |
+| 6–8 segundos | Amarillo |
+
 **Resultado de mi prueba:** pendiente de comprobar en el ESP32.
+
+---
 
 ### 5.2.6. Evidencias
 
 **Captura 1 — Código del proyecto 5.2**
 
-<!-- Añadir captura del código en Arduino IDE. -->
+<img width="766" height="486" alt="image" src="https://github.com/user-attachments/assets/c979c469-87ae-4732-8607-653ae83d96cc" />
 
-**Fotografía 1 — LED naranja**
+<img width="559" height="485" alt="image" src="https://github.com/user-attachments/assets/c90ba4e6-dcdf-405c-b111-026414deb6ef" />
 
-<!-- Añadir fotografía del LED naranja. -->
+**Fotografía 1 — LED rojo**
 
-**Fotografía 2 — LED violeta**
+<img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/28e8f879-8a1c-4629-86b4-9dc8e556eab8" />
 
-<!-- Añadir fotografía del LED violeta. -->
+<img width="900" height="1600" alt="image" src="https://github.com/user-attachments/assets/852e2d46-febc-4506-932d-749d227a7372" />
+
+**Fotografía 2 — LED amarillo**
+
+<img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/e3a84525-3a5d-45d2-ad6a-bccb4f554dab" />
+
+---
 
 ### 5.2.7. Vídeo personal del proyecto 5.2
 
-En este vídeo mostraré cómo el LED RGB alterna entre los dos colores que he seleccionado.
+https://github.com/user-attachments/assets/14a7dca1-f55e-4142-b594-94346a8bb2e1
 
-<!-- Añadir el vídeo después de realizar la prueba. -->
+---
 
-### 5.2.8. Preguntas del profesor
+### 5.2.8. Preguntas:
 
 #### Pregunta 1. ¿Qué función tenemos que dejar de utilizar para evitar colores aleatorios?
 
@@ -2013,25 +2051,25 @@ En el proyecto 5.2 utilizamos valores fijos mediante `setColor()` para elegir lo
 
 He elegido estas dos combinaciones:
 
-**Primera combinación: naranja**
+**Primera combinación: rojo**
 
 ```cpp
-setColor(255, 100, 0);
+setColor(255, 0, 0);
 ```
 
-El rojo tiene una intensidad alta, el verde una intensidad más baja y el azul está apagado.
+El canal rojo tiene una intensidad de 255, mientras que los canales verde y azul están apagados.
 
-La combinación de rojo y verde con predominio del rojo produce una luz naranja.
+Por lo tanto, el LED RGB muestra el color rojo.
 
-**Segunda combinación: violeta**
+**Segunda combinación: amarillo**
 
 ```cpp
-setColor(150, 0, 255);
+setColor(255, 255, 0);
 ```
 
-El azul tiene intensidad máxima, el rojo tiene una intensidad intermedia y el verde está apagado.
+Los canales rojo y verde tienen una intensidad máxima de 255 y el azul está apagado.
 
-La combinación de rojo y azul produce una luz violeta.
+La mezcla de luz roja y verde produce el color amarillo.
 
 #### Pregunta 3. ¿Podemos controlar los colores cambiando los intervalos de random()?
 
