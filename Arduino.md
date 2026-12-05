@@ -1825,18 +1825,20 @@ Esto ocurre porque el programa genera diferentes intensidades para los tres cana
 
 <img width="543" height="479" alt="image" src="https://github.com/user-attachments/assets/2906711c-fb77-48f4-9928-26f6b755e75e" />
 
+
 **Fotografía 1 — LED RGB encendido**
 
-<img width="970" height="1600" alt="image" src="https://github.com/user-attachments/assets/07ecb1e2-8853-4c57-982d-7a356474ced3" />
+<img width="670" height="800" alt="image" src="https://github.com/user-attachments/assets/07ecb1e2-8853-4c57-982d-7a356474ced3" />
+
 
 **Fotografía 2 — Otro color del LED RGB**
 
-<!-- Añadir fotografía con un color diferente. -->
+<img width="602" height="800" alt="image" src="https://github.com/user-attachments/assets/fa420fcc-039f-4f4a-894f-39534b6d42a7" />
+
 
 ### 5.1.7. Vídeo personal del proyecto 5.1
 
 https://github.com/user-attachments/assets/86fb9ac9-3eb8-40c1-9a14-d6478304036f
-
 
 
 https://github.com/user-attachments/assets/15936586-acb9-4a8c-aab8-f8d0461c2b1a
