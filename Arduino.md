@@ -1,4 +1,3 @@
-<img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/a39168d6-2dfe-41c3-b279-ed59695b7d61" />
 # ARDUINO & ESP32
 
 ## Cuaderno de prácticas y documentación técnica
