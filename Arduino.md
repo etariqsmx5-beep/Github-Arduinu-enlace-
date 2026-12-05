@@ -1357,8 +1357,7 @@ Para realizar esta actividad he utilizado los siguientes componentes:
 
 **Fotografía — Materiales utilizados en la actividad A3**
 
-<!-- Añadir aquí mi fotografía de los materiales. -->
-<!-- Puedo arrastrar la imagen al editor de GitHub para generar su enlace Markdown. -->
+<img width="1080" height="1238" alt="image" src="https://github.com/user-attachments/assets/fc0691c8-d8df-499e-905e-e8332a088bfd" />
 
 ---
 
