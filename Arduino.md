@@ -1278,8 +1278,934 @@ Finalmente, he comprendido que podemos utilizar el mismo circuito electrónico p
 
 ---
 
+
 ## A3
+
 ### LED RGB
+
+### 1. Introducción y objetivo
+
+En esta actividad aprenderemos a utilizar un LED RGB con una placa ESP32-WROVER y Arduino IDE.
+
+Un LED RGB puede mostrar diferentes colores porque tiene tres canales de luz: rojo, verde y azul.
+
+Vamos a realizar tres proyectos:
+
+| Proyecto | Objetivo |
+|---|---|
+| 5.1 — Random Color Light | Generar colores aleatorios. |
+| 5.2 — RGB LED Controlado | Seleccionar colores mediante programación. |
+| 5.3 — Luz de Color Degradado | Crear cambios suaves entre diferentes colores. |
+
+También aprenderemos a utilizar las funciones `random()`, `analogWrite()`, `setColor()` y `wheel()`.
+
+---
+
+### 2. ¿Qué es un LED RGB?
+
+Un LED RGB es un componente electrónico que contiene tres pequeños LED dentro de una misma estructura.
+
+RGB significa:
+
+- **R = Red:** rojo.
+- **G = Green:** verde.
+- **B = Blue:** azul.
+
+Al combinar estos tres colores con diferentes intensidades podemos obtener otros colores, como amarillo, naranja, morado, rosa y blanco.
+
+#### 2.1. Diferencias entre un LED normal y un LED RGB
+
+| LED normal | LED RGB |
+|---|---|
+| Elementos comunes: produce luz mediante corriente eléctrica y necesita limitar la corriente. | Elementos comunes: también produce luz mediante corriente eléctrica y necesita limitar la corriente. |
+| Diferencias: normalmente tiene dos patas y emite un color fijo. | Diferencias: tiene cuatro patas y permite mezclar tres canales de luz para producir diferentes colores. |
+
+#### 2.2. ¿Cómo funciona la mezcla de colores?
+
+Cada color tiene un valor entre 0 y 255:
+
+- `0` significa que el color está apagado.
+- `255` representa la intensidad máxima.
+- Los valores intermedios permiten controlar el brillo.
+
+| Rojo | Verde | Azul | Color |
+|---|---|---|---|
+| 255 | 0 | 0 | Rojo |
+| 0 | 255 | 0 | Verde |
+| 0 | 0 | 255 | Azul |
+| 255 | 255 | 0 | Amarillo |
+| 255 | 0 | 255 | Magenta |
+| 255 | 100 | 0 | Naranja |
+| 255 | 255 | 255 | Blanco |
+
+---
+
+### 3. Materiales necesarios
+
+Para realizar esta actividad he utilizado los siguientes componentes:
+
+| Componente | Cantidad | Función |
+|---|---|---|
+| Freenove ESP32-WROVER | 1 | Ejecutar el programa. |
+| GPIO Extension Board | 1 | Facilitar las conexiones. |
+| Protoboard | 1 | Montar el circuito sin soldar. |
+| LED RGB de ánodo común | 1 | Mostrar diferentes colores. |
+| Resistencia de 220 Ω | 3 | Limitar la corriente de cada color. |
+| Cables jumper | 4 o más | Conectar los componentes. |
+| Cable USB | 1 | Conectar la placa al ordenador. |
+
+#### 3.1. Fotografía de los materiales
+
+**Fotografía — Materiales utilizados en la actividad A3**
+
+<!-- Añadir aquí mi fotografía de los materiales. -->
+<!-- Puedo arrastrar la imagen al editor de GitHub para generar su enlace Markdown. -->
+
+---
+
+### 4. Diseño del circuito
+
+Para realizar esta actividad he seguido el esquema proporcionado por el profesor en la página 4 del documento M12UF1A3.
+
+En el esquema original aparecen los pines GPIO40, GPIO39 y GPIO38.
+
+Sin embargo, el profesor indica que debemos utilizar los pines GPIO4, GPIO0 y GPIO2 de la GPIO Extension Board.
+
+En mi caso utilizo una placa Freenove ESP32-WROVER.
+
+#### 4.1. Esquema eléctrico del LED RGB
+
+```text
+                 ESP32-WROVER
+
+3.3V ─────────────── COMÚN (+)
+                         |
+                         |── LED ROJO ── [220 Ω] ── GPIO4
+                         |
+                         |── LED VERDE ─ [220 Ω] ── GPIO0
+                         |
+                         |── LED AZUL ── [220 Ω] ── GPIO2
+```
+
+El LED es de ánodo común, por lo que su pata positiva compartida debe conectarse a 3,3 V.
+
+Cada color está conectado a un GPIO diferente mediante una resistencia de 220 Ω.
+
+#### 4.2. ¿Qué es el ánodo común?
+
+Un LED RGB de ánodo común tiene una pata positiva compartida por los tres colores.
+
+En este circuito conectamos esa pata a 3,3 V.
+
+Los GPIO controlan el brillo de cada canal mediante PWM.
+
+Cuando un GPIO mantiene el nivel bajo, permite que circule corriente por el canal correspondiente.
+
+#### 4.3. Identificación de las cuatro patas
+
+Según el modelo representado en el documento, las patas del LED son:
+
+| Pata | Función | Conexión |
+|---|---|---|
+| R | Rojo | Resistencia y GPIO4 |
+| Común (+) | Positivo compartido | 3,3 V |
+| G | Verde | Resistencia y GPIO0 |
+| B | Azul | Resistencia y GPIO2 |
+
+La pata común suele ser la más larga en este tipo de LED. Antes de conectarlo es importante comprobar su orientación y el orden de las patas.
+
+#### 4.4. Diseño del profesor
+
+**Esquema original — Conexión del Hardware**
+
+<!-- Añadir aquí la imagen del circuito proporcionada por el profesor. -->
+<!-- La imagen debe mostrar las tres resistencias, el LED RGB y el cable amarillo de 3,3 V. -->
+
+#### 4.5. Tabla de conexiones de mi protoboard
+
+Para reproducir el circuito del profesor, he utilizado como referencia las siguientes posiciones.
+
+##### 4.5.1. Colocación del LED RGB
+
+| Pata del LED | Agujero |
+|---|---|
+| Roja (R) | H48 |
+| Común positiva (+) | H49 |
+| Verde (G) | H50 |
+| Azul (B) | H51 |
+
+##### 4.5.2. Conexión de las resistencias
+
+| Resistencia | Primer extremo | Segundo extremo |
+|---|---|---|
+| Roja, 220 Ω | F42 | F48 |
+| Verde, 220 Ω | G43 | G50 |
+| Azul, 220 Ω | J44 | J51 |
+
+##### 4.5.3. Conexión de los cables
+
+| Cable | Primer extremo | Segundo extremo |
+|---|---|---|
+| Rojo | GPIO4 | I42 |
+| Verde | GPIO0 | I43 |
+| Azul | GPIO2 | I44 |
+| Alimentación | Pin 3.3V | Carril positivo de 3,3 V |
+| Amarillo | Carril positivo de 3,3 V | J49 |
+
+**Nota:** estas posiciones son la distribución de referencia preparada para mi protoboard. Antes de entregar la práctica debo comprobar que coinciden con las posiciones reales de mi circuito.
+
+El carril positivo debe recibir 3,3 V, nunca 5 V.
+
+#### 4.6. ¿Por qué funciona el circuito?
+
+En una protoboard, los cinco agujeros de una misma fila y del mismo lado están conectados internamente.
+
+Por ejemplo:
+
+- F42 y I42 están conectados.
+- F48 y H48 están conectados.
+- G50 y H50 están conectados.
+- J51 y H51 están conectados.
+
+El recorrido de la corriente para encender el canal rojo es:
+
+```text
+3.3V
+ |
+Pata común positiva (+)
+ |
+Canal rojo del LED
+ |
+H48 → F48 → Resistencia 220 Ω → F42 → I42 → GPIO4
+```
+
+El mismo funcionamiento se repite en los canales verde y azul.
+
+Las resistencias limitan la corriente para proteger el LED.
+
+---
+
+### 5. Montaje del circuito en la protoboard
+
+Para realizar el montaje, primero he desconectado el cable USB de la placa ESP32.
+
+Después he seguido estos pasos:
+
+1. He colocado el ESP32-WROVER en la GPIO Extension Board.
+2. He identificado los pines GPIO4, GPIO0 y GPIO2.
+3. He colocado el LED RGB en la parte derecha de la protoboard.
+4. He comprobado cuál es la pata común positiva.
+5. He colocado tres resistencias de 220 Ω encima del LED RGB, siguiendo la distribución del profesor.
+6. He conectado GPIO4 a la resistencia del canal rojo.
+7. He conectado GPIO0 a la resistencia del canal verde.
+8. He conectado GPIO2 a la resistencia del canal azul.
+9. He conectado la pata común al carril de 3,3 V mediante el cable amarillo.
+10. He revisado que no existieran cortocircuitos.
+11. Finalmente, he conectado el ESP32 al ordenador mediante USB.
+
+#### 5.1. Fotografía del montaje completo
+
+**Fotografía — Circuito LED RGB con ESP32-WROVER**
+
+<!-- Añadir aquí mi fotografía del circuito terminado. -->
+
+#### 5.2. Fotografía de las conexiones
+
+**Fotografía — Resistencias, cables y LED RGB**
+
+<!-- Añadir fotografía cercana de las conexiones. -->
+
+---
+
+### 6. Configuración de Arduino IDE
+
+Para realizar esta actividad he utilizado Arduino IDE con mi placa Freenove ESP32-WROVER.
+
+| Configuración | Valor |
+|---|---|
+| Software | Arduino IDE |
+| Placa física | Freenove ESP32-WROVER |
+| Placa seleccionada | ESP32 Wrover Module |
+| Puerto | COM correspondiente; anteriormente COM3 |
+| GPIO rojo | GPIO4 |
+| GPIO verde | GPIO0 |
+| GPIO azul | GPIO2 |
+| Lenguaje | C/C++ |
+| Control del brillo | PWM |
+
+Para cargar cada programa he seguido estos pasos:
+
+1. Abrir Arduino IDE.
+2. Seleccionar la placa ESP32-WROVER.
+3. Comprobar el puerto COM.
+4. Abrir el código correspondiente.
+5. Pulsar `Verify` para comprobar los errores.
+6. Pulsar `Upload` para cargar el programa.
+7. Observar el funcionamiento del LED RGB.
+
+---
+
+## Proyecto 5.1 — Random Color Light
+
+### 5.1.1. Objetivo
+
+El objetivo de este proyecto es conseguir que el LED RGB cambie de color automáticamente.
+
+Para hacerlo utilizamos la función `random()`, que genera diferentes valores para rojo, verde y azul.
+
+Así podemos crear muchas combinaciones de colores.
+
+### 5.1.2. Código Arduino utilizado
+
+Este es el código que he utilizado para el proyecto 5.1:
+
+```cpp
+const int ledPins[] = {4, 0, 2};
+
+void setColor(int rojo, int verde, int azul) {
+  analogWrite(ledPins[0], 255 - rojo);
+  analogWrite(ledPins[1], 255 - verde);
+  analogWrite(ledPins[2], 255 - azul);
+}
+
+void setup() {
+  for (int i = 0; i < 3; i++)
+    pinMode(ledPins[i], OUTPUT);
+
+  setColor(0, 0, 0);
+  randomSeed(micros());
+}
+
+void loop() {
+  int rojo = random(0, 256);
+  int verde = random(0, 256);
+  int azul = random(0, 256);
+
+  setColor(rojo, verde, azul);
+  delay(200);
+}
+```
+
+### 5.1.3. Explicación del código
+
+El programa utiliza tres pines GPIO para controlar los colores rojo, verde y azul.
+
+Primero se definen los pines mediante:
+
+```cpp
+const int ledPins[] = {4, 0, 2};
+```
+
+Después se crea la función `setColor()`, que permite controlar la intensidad de cada color utilizando `analogWrite()`.
+
+En `setup()` configuramos los tres GPIO como salidas y apagamos inicialmente los canales del LED.
+
+La función `randomSeed(micros())` inicializa la secuencia pseudoaleatoria utilizando un valor de tiempo.
+
+Dentro de `loop()`, la función `random()` genera tres números, uno para cada color.
+
+Después `setColor()` aplica los valores al LED RGB.
+
+Finalmente, `delay(200)` espera 200 milisegundos antes de repetir el proceso.
+
+| Instrucción | Función |
+|---|---|
+| `ledPins[]` | Define los GPIO4, GPIO0 y GPIO2. |
+| `setColor()` | Controla el color del LED. |
+| `analogWrite()` | Regula el brillo mediante PWM. |
+| `pinMode()` | Configura los pines como salidas. |
+| `setup()` | Se ejecuta una vez al iniciar. |
+| `loop()` | Se repite continuamente. |
+| `random()` | Genera números pseudoaleatorios. |
+| `randomSeed()` | Inicializa la secuencia pseudoaleatoria. |
+| `micros()` | Obtiene el tiempo transcurrido en microsegundos. |
+| `delay(200)` | Espera 0,2 segundos. |
+
+### 5.1.4. ¿Por qué utilizamos 255 - rojo?
+
+Nuestro LED RGB es de ánodo común.
+
+Por eso invertimos los valores para controlar los colores mediante PWM.
+
+Ejemplo:
+
+```cpp
+analogWrite(ledPins[0], 255 - rojo);
+```
+
+Si queremos rojo máximo:
+
+```text
+rojo = 255
+255 - 255 = 0
+```
+
+El canal rojo recibe el nivel de salida adecuado para encenderse al máximo.
+
+Si queremos apagar el rojo:
+
+```text
+rojo = 0
+255 - 0 = 255
+```
+
+El canal rojo permanece apagado.
+
+### 5.1.5. Resultado de mi práctica
+
+Después de cargar el programa en la placa ESP32, he comprobado que el LED RGB cambia de color continuamente.
+
+He observado diferentes colores, como:
+
+- Rojo.
+- Verde.
+- Azul.
+- Amarillo.
+- Morado.
+- Naranja.
+
+Los colores cambian aproximadamente cada 200 milisegundos.
+
+Esto ocurre porque el programa genera diferentes intensidades para los tres canales RGB.
+
+**Resultado:** el LED cambia de color automáticamente y el proyecto 5.1 funciona como esperaba.
+
+### 5.1.6. Evidencias de la práctica
+
+**Captura 1 — Código del proyecto 5.1**
+
+<!-- Añadir captura de Arduino IDE con el código. -->
+
+**Captura 2 — Programa cargado correctamente**
+
+<!-- Añadir captura de compilación y carga. -->
+
+**Fotografía 1 — LED RGB encendido**
+
+<!-- Añadir fotografía del LED encendido. -->
+
+**Fotografía 2 — Otro color del LED RGB**
+
+<!-- Añadir fotografía con un color diferente. -->
+
+### 5.1.7. Vídeo personal del proyecto 5.1
+
+En este vídeo muestro el funcionamiento del LED RGB y cómo cambia automáticamente entre diferentes colores.
+
+<!-- Añadir aquí el enlace al vídeo personal de 5.1. -->
+
+### 5.1.8. Preguntas del profesor
+
+#### Pregunta 1. ¿Qué diferencias existen entre un LED normal y un LED RGB?
+
+Un LED normal suele tener dos patas y emite un único color.
+
+En cambio, un LED RGB tiene cuatro patas y contiene tres canales de luz: rojo, verde y azul.
+
+La principal diferencia es que el LED RGB permite combinar diferentes intensidades de los tres colores para producir muchos otros colores.
+
+Los dos tipos necesitan limitar la corriente para evitar daños.
+
+#### Pregunta 2. ¿Qué ocurre si conectamos GPIO4 a la pata verde y GPIO0 a la pata roja?
+
+Si intercambiamos estas conexiones, el programa seguirá funcionando, pero los canales rojo y verde estarán cambiados.
+
+Por ejemplo, cuando el programa quiera mostrar rojo, encenderá el verde.
+
+Esto ocurre porque el código continúa asociando GPIO4 con rojo y GPIO0 con verde.
+
+En el modo aleatorio posiblemente continuaremos viendo muchos colores diferentes, pero las correspondencias entre los valores y los canales físicos serán incorrectas.
+
+**Resultado esperado:** intercambio de los canales rojo y verde.
+
+#### Pregunta 3. ¿Qué sucede si comentamos setColor(rojo, verde, azul) dentro de loop()?
+
+Si comentamos esta línea:
+
+```cpp
+// setColor(rojo, verde, azul);
+```
+
+El programa continúa generando números aleatorios, pero ya no envía estos valores al LED.
+
+En mi código, dentro de `setup()` utilizamos:
+
+```cpp
+setColor(0, 0, 0);
+```
+
+Esto deja los tres canales apagados al comenzar.
+
+Por lo tanto, si comentamos `setColor()` dentro de `loop()`, el LED debería permanecer apagado.
+
+Esto sucede porque `random()` solamente genera los números y `setColor()` aplica esos valores al LED.
+
+**Resultado esperado:** el LED permanece apagado.
+
+---
+
+## Proyecto 5.2 — RGB LED Controlado
+
+### 5.2.1. Objetivo
+
+En este proyecto vamos a aprender a controlar el color del LED RGB utilizando valores específicos.
+
+A diferencia del proyecto anterior, no utilizaremos números aleatorios para seleccionar los colores.
+
+Vamos a elegir dos colores:
+
+- Naranja.
+- Violeta.
+
+### 5.2.2. Código Arduino utilizado
+
+Utilizamos los mismos GPIO y la misma función `setColor()`.
+
+```cpp
+const int ledPins[] = {4, 0, 2};
+
+void setColor(int rojo, int verde, int azul) {
+  analogWrite(ledPins[0], 255 - rojo);
+  analogWrite(ledPins[1], 255 - verde);
+  analogWrite(ledPins[2], 255 - azul);
+}
+
+void setup() {
+  for (int i = 0; i < 3; i++)
+    pinMode(ledPins[i], OUTPUT);
+
+  setColor(0, 0, 0);
+}
+
+void loop() {
+  // Color naranja
+  setColor(255, 100, 0);
+  delay(2000);
+
+  // Color violeta
+  setColor(150, 0, 255);
+  delay(2000);
+}
+```
+
+### 5.2.3. Explicación del código
+
+En este programa no utilizamos la función `random()` para elegir los colores.
+
+En su lugar, indicamos directamente los valores de rojo, verde y azul.
+
+Primero ejecutamos:
+
+```cpp
+setColor(255, 100, 0);
+delay(2000);
+```
+
+Esto produce una luz naranja durante dos segundos.
+
+Después ejecutamos:
+
+```cpp
+setColor(150, 0, 255);
+delay(2000);
+```
+
+Esto produce una luz violeta durante otros dos segundos.
+
+Como el código está dentro de `loop()`, la secuencia se repite continuamente.
+
+### 5.2.4. Tabla de colores utilizados
+
+| Color | Rojo | Verde | Azul | Tiempo |
+|---|---|---|---|---|
+| Naranja | 255 | 100 | 0 | 2 segundos |
+| Violeta | 150 | 0 | 255 | 2 segundos |
+
+### 5.2.5. Resultado esperado
+
+El LED RGB debe alternar entre naranja y violeta.
+
+Primero muestra naranja durante dos segundos y después violeta durante dos segundos.
+
+El proceso se repite continuamente.
+
+**Resultado de mi prueba:** pendiente de comprobar en el ESP32.
+
+### 5.2.6. Evidencias
+
+**Captura 1 — Código del proyecto 5.2**
+
+<!-- Añadir captura del código en Arduino IDE. -->
+
+**Fotografía 1 — LED naranja**
+
+<!-- Añadir fotografía del LED naranja. -->
+
+**Fotografía 2 — LED violeta**
+
+<!-- Añadir fotografía del LED violeta. -->
+
+### 5.2.7. Vídeo personal del proyecto 5.2
+
+En este vídeo mostraré cómo el LED RGB alterna entre los dos colores que he seleccionado.
+
+<!-- Añadir el vídeo después de realizar la prueba. -->
+
+### 5.2.8. Preguntas del profesor
+
+#### Pregunta 1. ¿Qué función tenemos que dejar de utilizar para evitar colores aleatorios?
+
+Tenemos que dejar de utilizar la función `random()`.
+
+Esta función genera números pseudoaleatorios dentro del intervalo indicado.
+
+En el proyecto 5.1 la utilizamos para generar intensidades diferentes de rojo, verde y azul.
+
+En el proyecto 5.2 utilizamos valores fijos mediante `setColor()` para elegir los colores.
+
+#### Pregunta 2. Utiliza al menos dos combinaciones RGB y explica por qué aparecen esos colores.
+
+He elegido estas dos combinaciones:
+
+**Primera combinación: naranja**
+
+```cpp
+setColor(255, 100, 0);
+```
+
+El rojo tiene una intensidad alta, el verde una intensidad más baja y el azul está apagado.
+
+La combinación de rojo y verde con predominio del rojo produce una luz naranja.
+
+**Segunda combinación: violeta**
+
+```cpp
+setColor(150, 0, 255);
+```
+
+El azul tiene intensidad máxima, el rojo tiene una intensidad intermedia y el verde está apagado.
+
+La combinación de rojo y azul produce una luz violeta.
+
+#### Pregunta 3. ¿Podemos controlar los colores cambiando los intervalos de random()?
+
+Sí. Podemos limitar los intervalos para controlar la gama de colores aleatorios.
+
+Por ejemplo:
+
+```cpp
+int rojo = random(200, 256);
+int verde = random(0, 80);
+int azul = random(0, 50);
+```
+
+En este ejemplo el rojo tendrá siempre una intensidad alta, mientras que el verde y el azul tendrán intensidades más bajas.
+
+Por esta razón, los colores resultantes tenderán hacia tonos rojizos.
+
+Esto permite controlar la gama de colores, aunque los valores continúan siendo aleatorios dentro de los límites establecidos.
+
+---
+
+## Proyecto 5.3 — Luz de Color Degradado
+
+### 5.3.1. Objetivo
+
+En este proyecto vamos a realizar una transición suave entre diferentes colores utilizando un LED RGB.
+
+A diferencia del proyecto 5.1, donde los colores cambian rápidamente de forma aleatoria, aquí queremos que el cambio sea progresivo.
+
+Para conseguirlo utilizamos la función `wheel()`.
+
+### 5.3.2. ¿Qué es un gradiente?
+
+Un gradiente es una transición gradual entre dos o más colores.
+
+Por ejemplo:
+
+```text
+ROJO → NARANJA → AMARILLO → VERDE
+                              |
+                              v
+                            CIAN
+                              |
+                              v
+                            AZUL
+                              |
+                              v
+                           MORADO
+                              |
+                              v
+                             ROJO
+```
+
+En lugar de cambiar de un color a otro de golpe, el LED muestra muchos colores intermedios.
+
+### 5.3.3. Materiales y circuito
+
+Para este proyecto utilizamos los mismos materiales y el mismo circuito del proyecto 5.1.
+
+No es necesario cambiar los cables ni las resistencias.
+
+Seguimos utilizando:
+
+| Canal | GPIO | Resistencia |
+|---|---|---|
+| Rojo | GPIO4 | 220 Ω |
+| Verde | GPIO0 | 220 Ω |
+| Azul | GPIO2 | 220 Ω |
+| Común (+) | 3,3 V | Conexión directa |
+
+### 5.3.4. Código Arduino utilizado
+
+Este código está adaptado a los pines GPIO4, GPIO0 y GPIO2 de mi ESP32-WROVER.
+
+Mantengo el control mediante `analogWrite()` y añado la función `wheel()` para crear el degradado.
+
+```cpp
+const int ledPins[] = {4, 0, 2};
+
+void setColor(int rojo, int verde, int azul) {
+  analogWrite(ledPins[0], 255 - rojo);
+  analogWrite(ledPins[1], 255 - verde);
+  analogWrite(ledPins[2], 255 - azul);
+}
+
+// Convertir un color RGB de 24 bits
+void setColor(long rgb) {
+  int rojo = (rgb >> 16) & 0xFF;
+  int verde = (rgb >> 8) & 0xFF;
+  int azul = rgb & 0xFF;
+
+  setColor(rojo, verde, azul);
+}
+
+// Calcular un color según una posición
+long wheel(int pos) {
+  pos = pos % 256;
+
+  if (pos < 85) {
+    return ((long)(255 - pos * 3) << 16)
+         | ((long)(pos * 3) << 8);
+  }
+  else if (pos < 170) {
+    pos = pos - 85;
+
+    return ((long)(255 - pos * 3) << 8)
+         | (long)(pos * 3);
+  }
+  else {
+    pos = pos - 170;
+
+    return ((long)(pos * 3) << 16)
+         | (long)(255 - pos * 3);
+  }
+}
+
+void setup() {
+  for (int i = 0; i < 3; i++)
+    pinMode(ledPins[i], OUTPUT);
+
+  setColor(0, 0, 0);
+}
+
+void loop() {
+  for (int i = 0; i < 256; i++) {
+    setColor(wheel(i));
+    delay(20);
+  }
+}
+```
+
+### 5.3.5. Explicación del código
+
+| Instrucción | Función |
+|---|---|
+| `ledPins[]` | Define los GPIO utilizados. |
+| `setColor(int,int,int)` | Envía las intensidades al LED. |
+| `setColor(long rgb)` | Extrae los tres colores de un número RGB. |
+| `wheel()` | Calcula un color según una posición. |
+| `for` | Repite instrucciones mientras cambia la posición. |
+| `if / else if / else` | Decide qué parte del degradado calcular. |
+| `delay(20)` | Introduce una pausa entre cambios. |
+
+#### 5.3.5.1. ¿Por qué utilizamos wheel()?
+
+La función `wheel()` recibe un número entre 0 y 255 y calcula los valores RGB correspondientes.
+
+Así podemos recorrer progresivamente una secuencia de colores.
+
+Cada vez que cambia la posición, también cambia un poco la mezcla de colores.
+
+Esto permite crear un degradado en lugar de cambios bruscos.
+
+#### 5.3.5.2. ¿Qué significa 0xFF?
+
+Es una representación hexadecimal.
+
+`0xFF` equivale a 255 en decimal.
+
+En el código se utiliza para obtener los valores rojo, verde y azul de un color almacenado en un solo número.
+
+### 5.3.6. Resultado esperado
+
+El LED RGB debe cambiar suavemente entre diferentes colores.
+
+En lugar de saltar de rojo a verde, mostrará también las tonalidades intermedias.
+
+El ciclo completo de 256 pasos con pausas de 20 milisegundos dura aproximadamente 5,12 segundos, sin contar el tiempo de ejecución de las instrucciones.
+
+**Resultado de mi prueba:** pendiente de comprobar.
+
+### 5.3.7. Evidencias
+
+**Captura 1 — Código del degradado**
+
+<!-- Añadir captura de Arduino IDE. -->
+
+**Fotografía 1 — Primer color**
+
+<!-- Añadir fotografía del LED. -->
+
+**Fotografía 2 — Color intermedio**
+
+<!-- Añadir fotografía del LED mostrando otro color. -->
+
+### 5.3.8. Vídeo personal del proyecto 5.3
+
+En este vídeo mostraré cómo el LED RGB realiza una transición suave entre diferentes colores.
+
+<!-- Añadir vídeo del degradado después de realizar la prueba. -->
+
+### 5.3.9. Preguntas del profesor
+
+#### Pregunta 1. ¿Qué diferencia hay respecto al proyecto anterior y qué es un gradiente?
+
+En el proyecto anterior utilizamos colores específicos que cambian de manera directa.
+
+En este proyecto, los colores cambian de forma progresiva.
+
+Un gradiente es una transición suave entre diferentes colores.
+
+En el código, la función `wheel()` calcula los colores intermedios y la función `setColor()` los aplica al LED.
+
+El bucle `for` permite recorrer todos los valores de la secuencia, mientras que `delay(20)` introduce una pausa muy pequeña entre cada cambio.
+
+Esto produce una transición visual suave.
+
+#### Pregunta 2. ¿Qué es long y cuál es su diferencia con int?
+
+`int` y `long` son tipos de datos que permiten almacenar números enteros.
+
+En el ESP32-WROVER, ambos normalmente ocupan 32 bits.
+
+En este ejercicio utilizamos `long` para almacenar un color RGB completo mediante un número de 24 bits.
+
+Por ejemplo:
+
+```cpp
+long color = 0xFF8000;
+```
+
+Este valor representa una combinación de rojo, verde y azul.
+
+Aunque en el ESP32 también podría utilizarse un `int` de 32 bits para estos valores, el manual utiliza `long` para representar el color completo.
+
+#### Pregunta 3. Explica el funcionamiento de wheel().
+
+La función `wheel()` recibe un número que representa una posición dentro de un ciclo de colores.
+
+Según esa posición, calcula las intensidades de rojo, verde y azul.
+
+Utiliza condiciones `if`, `else if` y `else` para dividir el ciclo en diferentes tramos.
+
+De esta manera, el color cambia progresivamente y podemos generar un degradado continuo.
+
+#### Pregunta 4. ¿Para qué sirve ledcWrite() y qué salida produce?
+
+La función `ledcWrite()` se utiliza para establecer el ciclo de trabajo de una señal PWM en el ESP32.
+
+PWM significa modulación por ancho de pulsos.
+
+Permite regular el brillo del LED encendiendo y apagando una salida muy rápidamente.
+
+Por ejemplo, un ciclo de trabajo intermedio produce aproximadamente un brillo intermedio.
+
+En la API actual de Arduino-ESP32, `ledcWrite(pin, duty)` devuelve:
+
+- `true` si consigue establecer el ciclo de trabajo.
+- `false` si ocurre un error.
+
+La señal física que controla es una salida PWM, no un voltaje analógico continuo.
+
+En mi código he utilizado `analogWrite()` para controlar PWM de forma más sencilla.
+
+**Nota:** el manual del profesor utiliza una versión anterior de las funciones LEDC. La configuración de estas funciones ha cambiado en versiones recientes de Arduino-ESP32.
+
+---
+
+### 7. Control y solución de incidencias técnicas
+
+Durante la actividad es importante comprobar tanto las conexiones del circuito como el programa.
+
+| Problema | Posible causa | Solución |
+|---|---|---|
+| El LED no se enciende | Alimentación incorrecta. | Comprobar la conexión de 3,3 V. |
+| Solamente aparece un color | Algún canal no funciona. | Revisar las resistencias y GPIO. |
+| Los colores están intercambiados | Los canales están conectados a pines equivocados. | Comprobar R, G y B. |
+| El programa no se carga | Placa o puerto incorrecto. | Revisar Arduino IDE. |
+| El LED no cambia de color | `setColor()` no se ejecuta. | Comprobar el código. |
+| El degradado no es suave | Pausa demasiado grande o cálculo incorrecto. | Revisar `delay()` y `wheel()`. |
+
+Antes de modificar el circuito, debemos desconectar el cable USB para evitar cortocircuitos.
+
+También debemos comprobar que las resistencias sean de 220 Ω y que la pata común reciba 3,3 V, no 5 V.
+
+---
+
+### 8. Comparación de los tres proyectos
+
+| Característica | 5.1 Random | 5.2 Controlado | 5.3 Degradado |
+|---|---|---|---|
+| Colores | Aleatorios | Elegidos | Progresivos |
+| Utiliza `random()` | Sí | No | No |
+| Utiliza `setColor()` | Sí | Sí | Sí |
+| Utiliza `wheel()` | No | No | Sí |
+| Tipo de cambio | Rápido e imprevisible | Entre colores fijos | Suave |
+| Circuito | LED RGB | Mismo circuito | Mismo circuito |
+
+---
+
+### 9. Conclusión personal
+
+Con esta actividad he aprendido cómo funciona un LED RGB y cómo podemos controlar diferentes colores utilizando una placa ESP32-WROVER.
+
+He comprendido que un LED RGB contiene tres canales de luz: rojo, verde y azul. Al modificar la intensidad de estos canales, podemos obtener diferentes colores.
+
+En el proyecto 5.1 he utilizado la función `random()` para generar colores aleatorios y he comprobado que el LED puede mostrar varios colores, como rojo, verde, azul, amarillo, naranja y morado.
+
+Los proyectos 5.2 y 5.3 permiten aprender otras dos formas de controlar el LED: seleccionando colores fijos y creando transiciones suaves.
+
+También he aprendido la función de las resistencias de 220 Ω, las conexiones GPIO y la importancia de utilizar correctamente la alimentación de 3,3 V.
+
+Esta actividad me ayuda a comprender cómo un mismo circuito electrónico puede realizar diferentes funciones cambiando el código del programa.
+
+---
+
+### 10. Bibliografía y webgrafía
+
+- Enunciado del profesor: M12UF1A3 — LED RGB.
+- Manual Freenove ESP32 — RGB LED.
+- [Arduino Language Reference](https://docs.arduino.cc/language-reference/)
+- [Arduino IDE](https://www.arduino.cc/en/software)
+- [Espressif — LED Control y PWM](https://docs.espressif.com/projects/arduino-esp32/en/latest/libraries/ledc.html)
+- [Guía de migración Arduino-ESP32 2.x a 3.0](https://docs.espressif.com/projects/arduino-esp32/en/latest/migration_guides/2.x_to_3.0.html)
+- [Freenove](https://www.freenove.com/)
+
+---
+
+
+[↑ Volver al índice](#2-índice-general)
 
 ---
 
