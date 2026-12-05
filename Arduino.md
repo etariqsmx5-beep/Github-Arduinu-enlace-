@@ -1285,7 +1285,7 @@ Finalmente, he comprendido que podemos utilizar el mismo circuito electrónico p
 
 ### 1. Introducción y objetivo
 
-En esta actividad aprenderemos a utilizar un LED RGB con una placa ESP32-WROVER y Arduino IDE.
+En esta actividad voy a utilizar un LED RGB con una placa ESP32-WROVER y Arduino IDE.
 
 Un LED RGB puede mostrar diferentes colores porque tiene tres canales de luz: rojo, verde y azul.
 
@@ -1365,11 +1365,11 @@ Para realizar esta actividad he utilizado los siguientes componentes:
 
 ### 4. Diseño del circuito
 
-Para realizar esta actividad he seguido el esquema proporcionado por el profesor en la página 4 del documento M12UF1A3.
+Para realizar esta actividad he seguido el esquema proporcionado en la página 4 del documento M12UF1A3.
 
 En el esquema original aparecen los pines GPIO40, GPIO39 y GPIO38.
 
-Sin embargo, el profesor indica que debemos utilizar los pines GPIO4, GPIO0 y GPIO2 de la GPIO Extension Board.
+Sin embargo, debemos utilizar los pines GPIO4, GPIO0 y GPIO2 de la GPIO Extension Board.
 
 En mi caso utilizo una placa Freenove ESP32-WROVER.
 
@@ -1414,7 +1414,7 @@ Según el modelo representado en el documento, las patas del LED son:
 
 La pata común suele ser la más larga en este tipo de LED. Antes de conectarlo es importante comprobar su orientación y el orden de las patas.
 
-#### 4.4. Diseño del profesor
+#### 4.4. Diseño:
 
 **Esquema original — Conexión del Hardware**
 
@@ -1423,7 +1423,7 @@ La pata común suele ser la más larga en este tipo de LED. Antes de conectarlo 
 
 #### 4.5. Tabla de conexiones de mi protoboard
 
-Para reproducir el circuito del profesor, he utilizado como referencia las siguientes posiciones.
+Para reproducir el circuito, he utilizado como referencia las siguientes posiciones.
 
 ##### 4.5.1. Colocación del LED RGB
 
@@ -1674,11 +1674,14 @@ Esto ocurre porque el programa genera diferentes intensidades para los tres cana
 
 **Captura 1 — Código del proyecto 5.1**
 
-<!-- Añadir captura de Arduino IDE con el código. -->
+
+<img width="342" height="307" alt="image" src="https://github.com/user-attachments/assets/3c30b77d-f745-4036-8c55-d5be28cf00ec" />
+
 
 **Captura 2 — Programa cargado correctamente**
 
-<!-- Añadir captura de compilación y carga. -->
+<img width="783" height="497" alt="image" src="https://github.com/user-attachments/assets/a49ddb8b-b4b4-4b31-9341-9c72a5e66283" />
+
 
 **Fotografía 1 — LED RGB encendido**
 
@@ -2194,7 +2197,7 @@ Esta actividad me ayuda a comprender cómo un mismo circuito electrónico puede 
 
 ### 10. Bibliografía y webgrafía
 
-- Enunciado del profesor: M12UF1A3 — LED RGB.
+- M12UF1A3 — LED RGB.
 - Manual Freenove ESP32 — RGB LED.
 - [Arduino Language Reference](https://docs.arduino.cc/language-reference/)
 - [Arduino IDE](https://www.arduino.cc/en/software)
