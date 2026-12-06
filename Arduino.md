@@ -1410,7 +1410,7 @@ La pata común suele ser la más larga en este tipo de LED. Antes de conectarlo 
 
 **Esquema original — Conexión del Hardware**
 
-<img width="186" height="326" alt="currected " src="https://github.com/user-attachments/assets/59028293-8fda-48fb-bea9-72a8c7c2db38" />
+<img width="286" height="426" alt="currected " src="https://github.com/user-attachments/assets/59028293-8fda-48fb-bea9-72a8c7c2db38" />
 
 #### 4.5. Tabla de conexiones de mi protoboard (primer y segundo extremo)
 
