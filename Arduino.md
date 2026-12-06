@@ -966,12 +966,12 @@ Su funcionamiento es parecido al timbre de una puerta.
 
 **Fotografía — LED encendido**
 
-<img width="1204" height="1500" alt="image" src="https://github.com/user-attachments/assets/3ecee6f4-92ad-4205-8686-5e1e3c7af244" />
+<img width="904" height="1000" alt="image" src="https://github.com/user-attachments/assets/3ecee6f4-92ad-4205-8686-5e1e3c7af244" />
 
 
 **Fotografía — LED apagado**
 
-<img width="1204" height="1599" alt="apagada" src="https://github.com/user-attachments/assets/34b437bb-5f09-46ba-b036-6385762584a1" />
+<img width="900" height="1000" alt="apagada" src="https://github.com/user-attachments/assets/34b437bb-5f09-46ba-b036-6385762584a1" />
 
 ---
 
@@ -1018,7 +1018,7 @@ No es necesario modificar las conexiones físicas del circuito.
 La diferencia entre las dos prácticas se encuentra en el programa que cargamos en el ESP32.
 
 
-<img width="1188" height="1598" alt="Materiales utilizados" src="https://github.com/user-attachments/assets/f2c08f42-b2a5-43ab-8573-7ebeb6225692" />
+<img width="900" height="1000" alt="Materiales utilizados" src="https://github.com/user-attachments/assets/f2c08f42-b2a5-43ab-8573-7ebeb6225692" />
 
 
 #### 2.2.3. Diseño y conexiones del circuito
