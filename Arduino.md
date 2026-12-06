@@ -1377,17 +1377,7 @@ En mi caso utilizo una placa Freenove ESP32-WROVER.
 
 #### 4.1. Esquema eléctrico del LED RGB
 
-```text
-                 ESP32-WROVER
-
-3.3V ─────────────── COMÚN (+)
-                         |
-                         |── LED ROJO ── [220 Ω] ── GPIO4
-                         |
-                         |── LED VERDE ─ [220 Ω] ── GPIO0
-                         |
-                         |── LED AZUL ── [220 Ω] ── GPIO2
-```
+<img width="362" height="194" alt="image" src="https://github.com/user-attachments/assets/6c651e75-e5b5-4f72-a52e-bbbb3c062026" />
 
 El LED es de ánodo común, por lo que su pata positiva compartida debe conectarse a 3,3 V.
 
